@@ -1,726 +1,36 @@
 <!DOCTYPE html>
 <html lang="gu">
-<head> 
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <title>શ્રીમદ્ જેશીંગબાપા | સેવાનો માર્ગ - ગાંઠીયોલ (ઈડર)</title>
-    <meta name="description" content="શ્રીમદ્ જેશીંગબાપા (ગાંઠીયોલ, ઈડર, સાબરકાંઠા) - જીવનદર્શન, સંતવાણી, ભજનો, અમૃત વચનો, હવાડા સેવા, હોસ્પિટલ અને સ્મૃતિ મંદિર દર્શનની સંપૂર્ણ માહિતી.">
-    <meta name="keywords" content="Shrimad Jeshingbapa, શ્રીમદ્ જેશીંગબાપા, Ganthiyol, Idar, Sabarkantha, Santvani, Bhajan, Jeshingbapa Hospital, Hawada Parivar, Jivsevak">
-    
-    <!-- Google Fonts: Noto Sans Gujarati & Poppins -->
+    <meta name="description" content="શ્રીમદ્ જેશીંગબાપા (ગાંઠીયોલ, ઈડર, સાબરકાંઠા) - જીવનદર્શન, મેળાવડો, યુવા સંકલ્પ, સંતવાણી, ભજનો, અમૃત વચનો, હવાડા સેવા, હોસ્પિટલ, જીવસેવક પરિવાર અને HD ફોટો ગેલેરી.">
+    <meta name="keywords" content="Shrimad Jeshingbapa, શ્રીમદ્ જેશીંગબાપા, Ganthiyol, Idar, Sabarkantha, Santvani, Bhajan, Jeshingbapa Hospital, Hawada Parivar, Jivsevak, Melavado">
+
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
+
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-    <style>
-        :root {
-            --primary: #d9531e;      /* ભગવો / કેસરી */
-            --primary-dark: #a8380b;
-            --secondary: #f59e0b;    /* સોનેરી */
-            --bg-cream: #fffbf5;     /* આછો ક્રીમ બેકગ્રાઉન્ડ */
-            --card-bg: #ffffff;
-            --text-dark: #2d1e17;
-            --text-muted: #5c4b43;
-            --border-color: #f3e5d8;
-            --shadow: 0 10px 25px rgba(217, 83, 30, 0.08);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Noto Sans Gujarati', 'Poppins', sans-serif;
-            background-color: var(--bg-cream);
-            color: var(--text-dark);
-            line-height: 1.7;
-        }
-
-        /* Navbar */
-        header {
-            background: rgba(255, 255, 255, 0.96);
-            backdrop-filter: blur(10px);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            border-bottom: 2px solid var(--border-color);
-            box-shadow: 0 2px 15px rgba(0,0,0,0.04);
-        }
-
-        .nav-container {
-            max-width: 1200px;
-            margin: auto;
-            padding: 0.8rem 1.5rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo-area {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            text-decoration: none;
-            color: var(--primary-dark);
-        }
-
-        .logo-icon {
-            width: 45px;
-            height: 45px;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: white;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.3rem;
-            font-weight: bold;
-            box-shadow: 0 4px 10px rgba(217, 83, 30, 0.3);
-        }
-
-        .logo-text h1 {
-            font-size: 1.35rem;
-            font-weight: 800;
-            line-height: 1.2;
-        }
-
-        .logo-text span {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            display: block;
-        }
-
-        .nav-links {
-            display: flex;
-            list-style: none;
-            gap: 1.5rem;
-            align-items: center;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: var(--text-dark);
-            font-weight: 600;
-            font-size: 0.95rem;
-            transition: color 0.3s;
-        }
-
-        .nav-links a:hover {
-            color: var(--primary);
-        }
-
-        .lang-btn {
-            background: var(--primary);
-            color: white;
-            border: none;
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-weight: 600;
-            cursor: pointer;
-            font-family: inherit;
-            font-size: 0.85rem;
-            transition: background 0.3s;
-        }
-
-        .lang-btn:hover {
-            background: var(--primary-dark);
-        }
-
-        .menu-toggle {
-            display: none;
-            font-size: 1.5rem;
-            color: var(--primary);
-            cursor: pointer;
-            background: none;
-            border: none;
-        }
-
-        /* Hero Section */
-        .hero {
-            background: linear-gradient(135deg, #fff3e6 0%, #ffe4c4 100%);
-            padding: 4rem 1.5rem;
-            border-bottom: 3px solid var(--secondary);
-        }
-
-        .hero-container {
-            max-width: 1200px;
-            margin: auto;
-            display: grid;
-            grid-template-columns: 1.2fr 0.8fr;
-            gap: 2.5rem;
-            align-items: center;
-        }
-
-        .mantra-badge {
-            display: inline-block;
-            background: rgba(217, 83, 30, 0.12);
-            color: var(--primary-dark);
-            padding: 6px 16px;
-            border-radius: 30px;
-            font-weight: 700;
-            font-size: 0.95rem;
-            margin-bottom: 1rem;
-            border: 1px solid rgba(217, 83, 30, 0.3);
-        }
-
-        .hero-content h2 {
-            font-size: 2.6rem;
-            font-weight: 800;
-            color: var(--primary-dark);
-            line-height: 1.25;
-            margin-bottom: 1rem;
-        }
-
-        .hero-quote {
-            background: white;
-            border-left: 5px solid var(--primary);
-            padding: 1rem 1.2rem;
-            border-radius: 0 12px 12px 0;
-            font-size: 1.15rem;
-            font-weight: 700;
-            color: var(--text-dark);
-            margin-bottom: 1.2rem;
-            box-shadow: var(--shadow);
-        }
-
-        .hero-content p {
-            font-size: 1.05rem;
-            color: var(--text-muted);
-            margin-bottom: 1.8rem;
-        }
-
-        .hero-btns {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-
-        .btn {
-            padding: 12px 24px;
-            border-radius: 30px;
-            text-decoration: none;
-            font-weight: 700;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-
-        .btn:hover {
-            transform: translateY(-2px);
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, var(--primary), #e66a2c);
-            color: white;
-            box-shadow: 0 6px 18px rgba(217, 83, 30, 0.3);
-        }
-
-        .btn-outline {
-            background: white;
-            color: var(--primary-dark);
-            border: 2px solid var(--primary);
-        }
-
-        .hero-image-box {
-            text-align: center;
-            position: relative;
-        }
-
-        .hero-img-frame {
-            width: 320px;
-            height: 320px;
-            margin: auto;
-            border-radius: 50%;
-            padding: 10px;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            box-shadow: 0 15px 35px rgba(217, 83, 30, 0.25);
-        }
-
-        .hero-img-frame img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border-radius: 50%;
-            border: 5px solid white;
-            background-color: #fff;
-        }
-
-        .hero-caption {
-            margin-top: 1rem;
-            font-weight: 700;
-            color: var(--primary-dark);
-            font-size: 1.1rem;
-        }
-
-        /* Section Common Styles */
-        section {
-            padding: 4.5rem 1.5rem;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: auto;
-        }
-
-        .section-header {
-            text-align: center;
-            margin-bottom: 3rem;
-        }
-
-        .section-header span {
-            color: var(--primary);
-            font-weight: 700;
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .section-header h2 {
-            font-size: 2.1rem;
-            font-weight: 800;
-            color: var(--text-dark);
-            margin-top: 0.3rem;
-        }
-
-        .section-header .divider {
-            width: 70px;
-            height: 4px;
-            background: linear-gradient(90deg, var(--primary), var(--secondary));
-            margin: 0.8rem auto 0;
-            border-radius: 2px;
-        }
-
-        /* Daily Amrut Vachan (Quotes) */
-        .quotes-section {
-            background: white;
-        }
-
-        .quotes-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .quote-card {
-            background: var(--bg-cream);
-            border: 1px solid var(--border-color);
-            border-top: 4px solid var(--primary);
-            padding: 1.8rem;
-            border-radius: 16px;
-            box-shadow: var(--shadow);
-            position: relative;
-        }
-
-        .quote-card i.fa-quote-left {
-            font-size: 1.8rem;
-            color: rgba(217, 83, 30, 0.2);
-            margin-bottom: 0.8rem;
-        }
-
-        .quote-card p {
-            font-size: 1.1rem;
-            font-weight: 700;
-            color: var(--text-dark);
-            margin-bottom: 0.8rem;
-        }
-
-        .quote-card small {
-            color: var(--primary-dark);
-            font-weight: 600;
-        }
-
-        /* Biography & Teachings */
-        .bio-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 2.5rem;
-            align-items: start;
-        }
-
-        .bio-card {
-            background: white;
-            padding: 2rem;
-            border-radius: 18px;
-            box-shadow: var(--shadow);
-            border: 1px solid var(--border-color);
-        }
-
-        .bio-card h3 {
-            color: var(--primary-dark);
-            font-size: 1.4rem;
-            margin-bottom: 1rem;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .info-list {
-            list-style: none;
-            margin-top: 1rem;
-        }
-
-        .info-list li {
-            padding: 0.7rem 0;
-            border-bottom: 1px dashed var(--border-color);
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-        }
-
-        .info-list li:last-child {
-            border-bottom: none;
-        }
-
-        .info-list i {
-            color: var(--primary);
-            margin-top: 5px;
-        }
-
-        /* Bhajan & Santvani Section */
-        .bhajan-section {
-            background: linear-gradient(180deg, #fff6ec 0%, #fffbf5 100%);
-        }
-
-        .bhajan-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .bhajan-card {
-            background: white;
-            border-radius: 16px;
-            padding: 1.6rem;
-            box-shadow: var(--shadow);
-            border: 1px solid var(--border-color);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .bhajan-tag {
-            display: inline-block;
-            background: #fef3c7;
-            color: #b45309;
-            font-size: 0.8rem;
-            font-weight: 700;
-            padding: 4px 12px;
-            border-radius: 20px;
-            margin-bottom: 0.8rem;
-            width: fit-content;
-        }
-
-        .bhajan-card h3 {
-            font-size: 1.25rem;
-            margin-bottom: 0.6rem;
-            color: var(--text-dark);
-        }
-
-        .bhajan-card p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            margin-bottom: 1.2rem;
-        }
-
-        .yt-link {
-            color: #dc2626;
-            text-decoration: none;
-            font-weight: 700;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .yt-link:hover {
-            text-decoration: underline;
-        }
-
-        /* Seva Activities */
-        .seva-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .seva-card {
-            background: white;
-            padding: 2rem 1.5rem;
-            border-radius: 16px;
-            text-align: center;
-            box-shadow: var(--shadow);
-            border: 1px solid var(--border-color);
-            transition: transform 0.3s;
-        }
-
-        .seva-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .seva-icon {
-            width: 65px;
-            height: 65px;
-            margin: 0 auto 1.2rem;
-            background: #fff3e6;
-            color: var(--primary);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.8rem;
-        }
-
-        .seva-card h3 {
-            font-size: 1.25rem;
-            margin-bottom: 0.7rem;
-            color: var(--primary-dark);
-        }
-
-        /* Books Section */
-        .books-section {
-            background: white;
-        }
-
-        .books-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .book-box {
-            background: var(--bg-cream);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 1.8rem;
-            display: flex;
-            gap: 1.2rem;
-            align-items: flex-start;
-        }
-
-        .book-icon {
-            font-size: 2.2rem;
-            color: var(--primary);
-            background: white;
-            padding: 15px;
-            border-radius: 12px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-        }
-
-        /* Gallery Filter & Grid */
-        .gallery-tabs {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 0.8rem;
-            margin-bottom: 2rem;
-        }
-
-        .tab-btn {
-            padding: 8px 18px;
-            border-radius: 25px;
-            border: 1px solid var(--primary);
-            background: white;
-            color: var(--primary-dark);
-            font-weight: 600;
-            cursor: pointer;
-            font-family: inherit;
-            transition: all 0.3s;
-        }
-
-        .tab-btn.active, .tab-btn:hover {
-            background: var(--primary);
-            color: white;
-        }
-
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .gallery-item {
-            background: white;
-            border-radius: 14px;
-            overflow: hidden;
-            box-shadow: var(--shadow);
-            border: 1px solid var(--border-color);
-        }
-
-        .gallery-placeholder {
-            height: 220px;
-            background: linear-gradient(135deg, #fde6d8, #fbd3b8);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            color: var(--primary-dark);
-            padding: 1rem;
-            text-align: center;
-        }
-
-        .gallery-placeholder img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .gallery-caption {
-            padding: 1rem;
-            font-weight: 600;
-            font-size: 0.95rem;
-            text-align: center;
-        }
-
-        /* Temple & Location */
-        .temple-section {
-            background: linear-gradient(135deg, #2d1e17 0%, #4a2c1d 100%);
-            color: white;
-        }
-
-        .temple-section .section-header h2 {
-            color: white;
-        }
-
-        .temple-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 2.5rem;
-            align-items: center;
-        }
-
-        .temple-info-box {
-            background: rgba(255, 255, 255, 0.08);
-            padding: 2rem;
-            border-radius: 16px;
-            border: 1px solid rgba(255, 255, 255, 0.15);
-        }
-
-        .temple-info-box h3 {
-            color: var(--secondary);
-            margin-bottom: 1rem;
-            font-size: 1.4rem;
-        }
-
-        .temple-info-box p {
-            margin-bottom: 0.9rem;
-            color: #f3e5d8;
-        }
-
-        .map-frame {
-            border-radius: 16px;
-            overflow: hidden;
-            height: 320px;
-            border: 3px solid var(--secondary);
-        }
-
-        /* Footer */
-        footer {
-            background: #1c120d;
-            color: #d6c5bc;
-            padding: 3.5rem 1.5rem 1.5rem;
-        }
-
-        .footer-grid {
-            max-width: 1200px;
-            margin: auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            padding-bottom: 2rem;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-        }
-
-        .footer-col h3 {
-            color: white;
-            margin-bottom: 1rem;
-            font-size: 1.2rem;
-        }
-
-        .social-links {
-            display: flex;
-            gap: 12px;
-            margin-top: 1rem;
-        }
-
-        .social-links a {
-            width: 42px;
-            height: 42px;
-            border-radius: 50%;
-            background: rgba(255,255,255,0.1);
-            color: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.2rem;
-            text-decoration: none;
-            transition: background 0.3s;
-        }
-
-        .social-links a:hover {
-            background: var(--primary);
-        }
-
-        .footer-bottom {
-            text-align: center;
-            padding-top: 1.5rem;
-            font-size: 0.9rem;
-        }
-
-        /* Responsive Mobile Styles */
-        @media (max-width: 900px) {
-            .hero-container, .bio-grid, .temple-grid {
-                grid-template-columns: 1fr;
-                text-align: center;
-            }
-            .hero-btns {
-                justify-content: center;
-            }
-            .hero-quote {
-                text-align: left;
-            }
-            .hero-img-frame {
-                width: 260px;
-                height: 260px;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .menu-toggle {
-                display: block;
-            }
-            .nav-links {
-                display: none;
-                flex-direction: column;
-                position: absolute;
-                top: 100%;
-                left: 0;
-                width: 100%;
-                background: white;
-                padding: 1.5rem;
-                border-bottom: 2px solid var(--border-color);
-                box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-            }
-            .nav-links.active {
-                display: flex;
-            }
-            .hero-content h2 {
-                font-size: 2rem;
-            }
-        }
-    </style>
+    <!-- External CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
+
+    <!-- Top Melavado Alert -->
+    <div class="top-alert">
+        🎉 આગામી પાવન મેળાવડો! આમંત્રણ પત્રિકાઓ અને ભક્તો માટે ફોટો/વીડિયો અપલોડ
+        <a href="pages/events.html">અહીં ક્લિક કરો →</a>
+    </div>
 
     <!-- Header & Navigation -->
     <header>
         <div class="nav-container">
-            <a href="#" class="logo-area">
+            <a href="index.html" class="logo-area">
                 <div class="logo-icon">ॐ</div>
                 <div class="logo-text">
                     <h1 data-gu="શ્રીમદ્ જેશીંગબાપા" data-en="Shrimad Jeshingbapa">શ્રીમદ્ જેશીંગબાપા</h1>
@@ -733,13 +43,14 @@
             </button>
 
             <ul class="nav-links" id="navLinks">
-                <li><a href="#quotes" data-gu="અમૃત વચનો" data-en="Quotes">અમૃત વચનો</a></li>
-                <li><a href="#biography" data-gu="જીવનદર્શન" data-en="Biography">જીવનદર્શન</a></li>
-                <li><a href="#bhajans" data-gu="ભજન-સંતવાણી" data-en="Bhajans">ભજન-સંતવાણી</a></li>
-                <li><a href="#seva" data-gu="સેવાકાર્યો" data-en="Seva">સેવાકાર્યો</a></li>
-                <li><a href="#books" data-gu="સાહિત્ય" data-en="Books">સાહિત્ય</a></li>
-                <li><a href="#gallery" data-gu="ફોટો ગેલેરી" data-en="Gallery">ફોટો ગેલેરી</a></li>
-                <li><a href="#temple" data-gu="દર્શન સ્થાન" data-en="Temple">દર્શન સ્થાન</a></li>
+                <li><a href="index.html" class="active" data-gu="હોમ" data-en="Home">હોમ</a></li>
+                <li><a href="pages/biography.html" data-gu="જીવનચરિત્ર" data-en="Biography">જીવનચરિત્ર</a></li>
+                <li><a href="pages/events.html" data-gu="મેળાવડો" data-en="Events">મેળાવડો</a></li>
+                <li><a href="pages/santvani.html" data-gu="સંતવાણી" data-en="Santvani">સંતવાણી</a></li>
+                <li><a href="pages/seva.html" data-gu="સેવાકાર્યો" data-en="Seva">સેવાકાર્યો</a></li>
+                <li><a href="pages/books.html" data-gu="સાહિત્ય" data-en="Books">સાહિત્ય</a></li>
+                <li><a href="pages/gallery.html" data-gu="HD ગેલેરી" data-en="Gallery">HD ગેલેરી</a></li>
+                <li><a href="pages/contact.html" data-gu="સંપર્ક" data-en="Contact">સંપર્ક</a></li>
                 <li><button class="lang-btn" id="langToggle" onclick="toggleLanguage()">English</button></li>
             </ul>
         </div>
@@ -751,25 +62,25 @@
             <div class="hero-content">
                 <span class="mantra-badge" data-gu="🙏 રામ રામ • મારું કામ બસ સેવાનું છે" data-en="🙏 Ram Ram • My Only Work is Service">🙏 રામ રામ • મારું કામ બસ સેવાનું છે</span>
                 <h2 data-gu="સંત શિરોમણી શ્રીમદ્ જેશીંગબાપા" data-en="Revered Saint Shrimad Jeshingbapa">સંત શિરોમણી શ્રીમદ્ જેશીંગબાપા</h2>
-                
+
                 <div class="hero-quote" data-gu="“મનુષ્યપણાની ગયેલી પળ પાછી મળતી નથી. આત્માને આગળ રાખીને વર્તો.”" data-en="“A lost moment of human life never returns. Live keeping the soul ahead.”">
                     “મનુષ્યપણાની ગયેલી પળ પાછી મળતી નથી. આત્માને આગળ રાખીને વર્તો.”
                 </div>
 
-                <p data-gu="ગાંઠીયોલ (તા. ઈડર, જિ. સાબરકાંઠા) ના પાવન ધામથી સત્ય, પ્રેમ, સજીવ ખેતી, જીવદયા અને નિઃસ્વાર્થ માનવસેવાનો દિવ્ય સંદેશ આપનાર મહાન સંતનું જીવનદર્શન અને સંતવાણી." data-en="Explore the life, spiritual discourses (Santvani), organic farming philosophy, and selfless animal & human service legacy of Shrimad Jeshingbapa from Ganthiyol, Sabarkantha.">
-                    ગાંઠીયોલ (તા. ઈડર, જિ. સાબરકાંઠા) ના પાવન ધામથી સત્ય, પ્રેમ, સજીવ ખેતી, જીવદયા અને નિઃસ્વાર્થ માનવસેવાનો દિવ્ય સંદેશ આપનાર મહાન સંતનું જીવનદર્શન અને સંતવાણી.
+                <p data-gu="ગાંઠીયોલ (તા. ઈડર, જિ. સાબરકાંઠા) ના પાવન ધામથી સત્ય, પ્રેમ, સજીવ ખેતી, જીવદયા, યુવા જાગૃતિ અને નિઃસ્વાર્થ માનવસેવાનો દિવ્ય સંદેશ આપનાર મહાન સંતનું જીવનદર્શન." data-en="Explore the life, spiritual discourses (Santvani), organic farming philosophy, and selfless animal & human service legacy of Shrimad Jeshingbapa from Ganthiyol, Sabarkantha.">
+                    ગાંઠીયોલ (તા. ઈડર, જિ. સાબરકાંઠા) ના પાવન ધામથી સત્ય, પ્રેમ, સજીવ ખેતી, જીવદયા, યુવા જાગૃતિ અને નિઃસ્વાર્થ માનવસેવાનો દિવ્ય સંદેશ આપનાર મહાન સંતનું જીવનદર્શન.
                 </p>
 
                 <div class="hero-btns">
-                    <a href="#bhajans" class="btn btn-primary"><i class="fas fa-music"></i> <span data-gu="ભજન અને સંતવાણી" data-en="Listen Bhajans">ભજન અને સંતવાણી</span></a>
-                    <a href="https://www.facebook.com/profile.php?id=100040659262645" target="_blank" class="btn btn-outline"><i class="fab fa-facebook"></i> <span data-gu="ફેસબુક પરિવાર (11K+)" data-en="Facebook Family (11K+)">ફેસબુક પરિવાર (11K+)</span></a>
+                    <a href="pages/events.html" class="btn btn-primary"><i class="fas fa-calendar-alt"></i> <span data-gu="મેળાવડાની વિગત" data-en="Event Details">મેળાવડાની વિગત</span></a>
+                    <a href="#bhajans" class="btn btn-secondary"><i class="fas fa-music"></i> <span data-gu="ભજન-સંતવાણી" data-en="Bhajans">ભજન-સંતવાણી</span></a>
+                    <a href="https://www.facebook.com/profile.php?id=100040659262645" target="_blank" class="btn btn-outline"><i class="fab fa-facebook"></i> <span data-gu="ફેસબુક પરિવાર" data-en="Facebook Family">ફેસબુક પરિવાર</span></a>
                 </div>
             </div>
 
             <div class="hero-image-box">
                 <div class="hero-img-frame">
-                    <!-- અહીં તમારા GitHub ફોલ્ડરમાં રહેલો બાપાનો HD ફોટો 'jeshingbapa.jpg' નામથી મૂકવો -->
-                    <img src="jeshingbapa.jpg" onerror="this.src='https://via.placeholder.com/320x320/fff3e6/d9531e?text=શ્રીમદ્+જેશીંગબાપા'" alt="શ્રીમદ્ જેશીંગબાપા">
+                    <img src="assets/images/main/jeshingbapa_main.jpg" onerror="this.src='assets/images/gallery/jeshingbapa_1.jpeg'" alt="શ્રીમદ્ જેશીંગબાપા">
                 </div>
                 <div class="hero-caption" data-gu="જન્મ: ૨૩ ઓગસ્ટ, ૧૯૨૨ • ગાંઠીયોલ (ગોધામજી)" data-en="Born: August 23, 1922 • Ganthiyol (Godhamji)">
                     જન્મ: ૨૩ ઓગસ્ટ, ૧૯૨૨ • ગાંઠીયોલ (ગોધામજી)
@@ -778,46 +89,139 @@
         </div>
     </section>
 
-    <!-- Amrut Vachan / Quotes Section -->
+    <!-- Stats Bar -->
+    <div class="container">
+        <div class="stats-bar">
+            <div class="stat-item"><h3>11K+</h3><p>ફેસબુક પરિવાર</p></div>
+            <div class="stat-item"><h3>6.7K+</h3><p>જીવસેવક ગ્રુપ સભ્યો</p></div>
+            <div class="stat-item"><h3>10+</h3><p>સંતવાણી ગ્રંથો</p></div>
+            <div class="stat-item"><h3>100%</h3><p>નિઃસ્વાર્થ જીવદયા</p></div>
+        </div>
+    </div>
+
+    <!-- Melavada Section -->
+    <section class="melavada-section" id="melavado">
+        <div class="container">
+            <div class="section-header">
+                <span style="color: var(--accent-purple);">✨ આગામી પાવન ઉત્સવ</span>
+                <h2>શ્રીમદ્ જેશીંગબાપા મેળાવડો</h2>
+                <div class="divider"></div>
+                <p style="margin-top:8px; color:var(--text-muted);">પત્રિકા પર ક્લિક કરીને HD માં જુઓ, Download અને Share કરો</p>
+            </div>
+            <div class="melavada-grid">
+                <div class="melavada-card" onclick="openLightbox('assets/images/seva/jeshingbapa_meravad_1.jpeg', 'મેળાવડો આમંત્રણ પત્રિકા - ૧')">
+                    <img src="assets/images/seva/jeshingbapa_meravad_1.jpeg" alt="મેળાવડો 1">
+                    <div class="caption">આમંત્રણ પત્રિકા - ૧</div>
+                </div>
+                <div class="melavada-card" onclick="openLightbox('assets/images/seva/jeshingbapa_meravad_2.jpeg', 'મેળાવડો આમંત્રણ પત્રિકા - ૨')">
+                    <img src="assets/images/seva/jeshingbapa_meravad_2.jpeg" alt="મેળાવડો 2">
+                    <div class="caption">આમંત્રણ પત્રિકા - ૨</div>
+                </div>
+                <div class="melavada-card" onclick="openLightbox('assets/images/seva/jeshingbapa_meravad_3.jpeg', 'મેળાવડો આમંત્રણ પત્રિકા - ૩')">
+                    <img src="assets/images/seva/jeshingbapa_meravad_3.jpeg" alt="મેળાવડો 3">
+                    <div class="caption">આમંત્રણ પત્રિકા - ૩</div>
+                </div>
+                <div class="melavada-card" onclick="openLightbox('assets/images/seva/jeshingbapa_meravad_4.jpeg', 'મેળાવડો આમંત્રણ પત્રિકા - ૪')">
+                    <img src="assets/images/seva/jeshingbapa_meravad_4.jpeg" alt="મેળાવડો 4">
+                    <div class="caption">આમંત્રણ પત્રિકા - ૪</div>
+                </div>
+            </div>
+            <div style="text-align:center; margin-top:2rem;">
+                <a href="pages/events.html#uploadSection" class="btn btn-primary"><i class="fas fa-cloud-upload-alt"></i> મેળાવડાના ફોટા / વીડિયો અપલોડ કરો</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slogan Strip -->
+    <div class="slogan-strip">
+        “સેવાનો માર્ગ એ જ સાચો ધર્મ” &nbsp;•&nbsp; “વર્તમાન સુધારો, આચરણ એ જ ભક્તિ” &nbsp;•&nbsp; “આત્મા એ જ પરમાત્મા”
+    </div>
+
+    <!-- Youth Zone -->
+    <section class="youth-section" id="youth">
+        <div class="container">
+            <div class="section-header">
+                <span style="color: var(--accent-blue);">🚀 આજની પેઢી માટે માર્ગદર્શન</span>
+                <h2>યુવા જાગૃતિ (Youth Zone)</h2>
+                <div class="divider" style="background: linear-gradient(90deg, #1d4ed8, #38bdf8);"></div>
+            </div>
+            <div class="youth-grid">
+                <div class="youth-card">
+                    <i class="fas fa-brain"></i>
+                    <h3>સ્વ-ઓળખ અને આત્મવિશ્વાસ</h3>
+                    <p>બાપાનો “હું કોણ છું?” નો સિદ્ધાંત યુવાનોને તણાવમાંથી મુક્ત કરી સાચો આત્મવિશ્વાસ અને એકાગ્રતા આપે છે.</p>
+                </div>
+                <div class="youth-card">
+                    <i class="fas fa-shield-heart"></i>
+                    <h3>વ્યસનમુક્તિ અને સદવિચાર</h3>
+                    <p>સમયની કિંમત સમજવી, વ્યસનોથી દૂર રહેવું અને સારા સંગમાં રહીને જીવન સાર્થક બનાવવું.</p>
+                </div>
+                <div class="youth-card">
+                    <i class="fas fa-hand-holding-heart"></i>
+                    <h3>જીવદયા અને પ્રકૃતિ પ્રેમ</h3>
+                    <p>યુવાનો વૃક્ષારોપણ, પક્ષીઓ માટે માળા અને અબોલ જીવોને પાણી-ખોરાક જેવા સેવાકાર્યોમાં જોડાઈ શકે છે.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sankalp Section -->
+    <section class="sankalp-section" id="sankalp">
+        <div class="container">
+            <div class="section-header">
+                <span style="color: #a16207;">🙏 જીવન ઘડતરનો નિર્ધાર</span>
+                <h2>શ્રીમદ્ જેશીંગબાપા પરિવારના સંકલ્પ</h2>
+                <div class="divider" style="background: linear-gradient(90deg, #ca8a04, #facc15);"></div>
+            </div>
+            <div class="sankalp-box">
+                <div>
+                    <div class="sankalp-item"><i class="fas fa-check-circle"></i> <span>દરરોજ માતા-પિતા અને ગુરુને વંદન કરી દિવસની શરૂઆત કરવી.</span></div>
+                    <div class="sankalp-item"><i class="fas fa-check-circle"></i> <span>અબોલ પશુ-પક્ષીઓ માટે ઘરની બહાર પાણી અને ચણની વ્યવસ્થા કરવી.</span></div>
+                    <div class="sankalp-item"><i class="fas fa-check-circle"></i> <span>વર્તમાનમાં સાક્ષીભાવે રહેવું, ક્રોધ અને અહંકારથી દૂર રહેવું.</span></div>
+                </div>
+                <div>
+                    <div class="sankalp-item"><i class="fas fa-check-circle"></i> <span>સંપૂર્ણ વ્યસનમુક્ત જીવન જીવવું અને બીજાને પ્રેરણા આપવી.</span></div>
+                    <div class="sankalp-item"><i class="fas fa-check-circle"></i> <span>પ્રાકૃતિક/સજીવ ખેતી અને પર્યાવરણ સંરક્ષણને પ્રોત્સાહન આપવું.</span></div>
+                    <div class="sankalp-item"><i class="fas fa-check-circle"></i> <span>“સામો થાય આગ, તો આપણે થઈએ પાણી” — નમ્રતાથી વર્તવું.</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Amrut Vachan / Quotes -->
     <section id="quotes" class="quotes-section">
         <div class="container">
             <div class="section-header">
-                <span data-gu="આધ્યાત્મિક બોધવચનો" data-en="Spiritual Wisdom">આધ્યાત્મિક બોધવચનો</span>
-                <h2 data-gu="બાપાના અમૃત વચનો" data-en="Immortal Quotes of Bapa">બાપાના અમૃત વચનો</h2>
+                <span>આધ્યાત્મિક બોધવચનો</span>
+                <h2>બાપાના અમૃત વચનો</h2>
                 <div class="divider"></div>
             </div>
-
             <div class="quotes-grid">
                 <div class="quote-card">
                     <i class="fas fa-quote-left"></i>
                     <p>“અનુભવ વગર બોલવું તે બધું પાપ છે. વર્તમાન સુધારો! આચરણ એ જ સાચી ભક્તિ છે.”</p>
                     <small>— શ્રીમદ્ જેશીંગબાપા</small>
                 </div>
-
                 <div class="quote-card">
                     <i class="fas fa-quote-left"></i>
                     <p>“સામો થાય આગ, તો આપણે થઈએ પાણી. બંધ સમયે ચેતીએ, ઉદય સમયે શા ઉચાટ!”</p>
                     <small>— સંતવાણી બોધવચન</small>
                 </div>
-
                 <div class="quote-card">
                     <i class="fas fa-quote-left"></i>
                     <p>“મારો આત્મા મમતાથી મુકાય, સમતામાં ઠહેરાય, પરમાત્મા થાય; પ્રભુજી, એટલું માગું છું.”</p>
                     <small>— પ્રાર્થના વચન</small>
                 </div>
-
                 <div class="quote-card">
                     <i class="fas fa-quote-left"></i>
                     <p>“અપેક્ષાઓ ઓછી કરો, વર્તમાનમાં સાક્ષીભાવે રહો, તો સુખ તમને શોધતું આવશે.”</p>
                     <small>— મોક્ષમાર્ગ (ભાગ - ૧૫)</small>
                 </div>
-
                 <div class="quote-card">
                     <i class="fas fa-quote-left"></i>
                     <p>“શોકાતુર રહેવામાં કાંઈ સાર નથી ને પ્રસન્ન રહેવામાં પૈસાનોય ખર્ચ નથી.”</p>
                     <small>— મોક્ષમાર્ગ (ભાગ - ૧૫)</small>
                 </div>
-
                 <div class="quote-card">
                     <i class="fas fa-quote-left"></i>
                     <p>“મારામાં આત્મા! તમારામાં આત્મા! આ બધામાં આત્મા! પરમાત્માનું પરમાત્માને અર્પણ કરો!”</p>
@@ -827,75 +231,45 @@
         </div>
     </section>
 
-    <!-- Biography & Core Teachings -->
+    <!-- Biography -->
     <section id="biography">
         <div class="container">
             <div class="section-header">
-                <span data-gu="જીવન પરિચય અને સિદ્ધાંતો" data-en="Life & Philosophy">જીવન પરિચય અને સિદ્ધાંતો</span>
-                <h2 data-gu="શ્રીમદ્ જેશીંગબાપા જીવનદર્શન" data-en="Life Philosophy of Shrimad Jeshingbapa">શ્રીમદ્ જેશીંગબાપા જીવનદર્શન</h2>
+                <span>જીવન પરિચય અને સિદ્ધાંતો</span>
+                <h2>શ્રીમદ્ જેશીંગબાપા જીવનદર્શન</h2>
                 <div class="divider"></div>
             </div>
-
             <div class="bio-grid">
                 <div class="bio-card">
-                    <h3><i class="fas fa-om"></i> <span data-gu="પાવન જીવન ઝાંખી" data-en="Sacred Life Overview">પાવન જીવન ઝાંખી</span></h3>
-                    <p data-gu="શ્રીમદ્ જેશીંગબાપાનો જન્મ ૨૩ ઓગસ્ટ, ૧૯૨૨ના રોજ સાબરકાંઠા જિલ્લાના ઈડર તાલુકાના ગાંઠીયોલ (ગોધામજી) ગામે થયો હતો. તેઓ એક આદર્શ ખેડૂત, સમાજ સુધારક અને પરમ જ્ઞાની સંત હતા. તેમણે ગૃહસ્થ જીવન અને ખેતીની ફરજો નિભાવતા રહીને અખંડ ભજન અને જીવદયાનો માર્ગ બતાવ્યો." data-en="Born on August 23, 1922, in Ganthiyol (Godhamji), Idar taluka of Sabarkantha, Shrimad Jeshingbapa was a revered saint, organic farmer, and social reformer who blended spiritual awakening with daily duty and service.">
-                        શ્રીમદ્ જેશીંગબાપાનો જન્મ ૨૩ ઓગસ્ટ, ૧૯૨૨ના રોજ સાબરકાંઠા જિલ્લાના ઈડર તાલુકાના ગાંઠીયોલ (ગોધામજી) ગામે થયો હતો. તેઓ એક આદર્શ ખેડૂત, સમાજ સુધારક અને પરમ જ્ઞાની સંત હતા. તેમણે ગૃહસ્થ જીવન અને ખેતીની ફરજો નિભાવતા રહીને અખંડ ભજન અને જીવદયાનો માર્ગ બતાવ્યો.
-                    </p>
+                    <h3><i class="fas fa-om"></i> પાવન જીવન ઝાંખી</h3>
+                    <p>શ્રીમદ્ જેશીંગબાપાનો જન્મ ૨૩ ઓગસ્ટ, ૧૯૨૨ના રોજ સાબરકાંઠા જિલ્લાના ઈડર તાલુકાના ગાંઠીયોલ (ગોધામજી) ગામે થયો હતો. તેઓ એક આદર્શ ખેડૂત, સમાજ સુધારક અને પરમ જ્ઞાની સંત હતા.</p>
                     <ul class="info-list">
                         <li><i class="fas fa-check-circle"></i> <span><strong>જન્મ સ્થળ:</strong> ગાંઠીયોલ (ગોધામજી), તા. ઈડર, જિ. સાબરકાંઠા</span></li>
                         <li><i class="fas fa-check-circle"></i> <span><strong>મુખ્ય ઉપદેશ:</strong> આત્મ-વિચાર ("હું કોણ છું?"), સત્ય, દયા અને નમ્રતા</span></li>
-                        <li><i class="fas fa-check-circle"></i> <span><strong>વિશેષ યોગદાન:</strong> સજીવ ખેતી (પ્રાકૃતિક ખેતી), વ્યસનમુક્તિ અને જીવદયા</span></li>
-                        <li><i class="fas fa-check-circle"></i> <span><strong>ગુરુ પરંપરા:</strong> શ્રીમદ્ રામજીબાપા અને સંતમંડળીનો દિવ્ય સત્સંગ</span></li>
+                        <li><i class="fas fa-check-circle"></i> <span><strong>વિશેષ યોગદાન:</strong> સજીવ ખેતી, વ્યસનમુક્તિ અને જીવદયા</span></li>
                     </ul>
                 </div>
-
                 <div class="bio-card">
-                    <h3><i class="fas fa-hands-praying"></i> <span data-gu="જીવન જીવવાના ૪ મુખ્ય સૂત્રો" data-en="4 Core Pillars of Living">જીવન જીવવાના ૪ મુખ્ય સૂત્રો</span></h3>
+                    <h3><i class="fas fa-hands-praying"></i> જીવન જીવવાના ૪ મુખ્ય સૂત્રો</h3>
                     <ul class="info-list">
-                        <li>
-                            <i class="fas fa-sun"></i>
-                            <div>
-                                <strong>૧. આત્મ-ચિંતન (Self-Inquiry):</strong><br>
-                                "હું કોણ છું?" તેનો ભીતરથી વિચાર કરવો અને મનુષ્ય જન્મની દરેક પળનો સદુપયોગ કરવો.
-                            </div>
-                        </li>
-                        <li>
-                            <i class="fas fa-heart"></i>
-                            <div>
-                                <strong>૨. કથની કરતાં કરણી (Lived Truth):</strong><br>
-                                માત્ર શાસ્ત્રોની વાતો નહીં, પરંતુ જીવનમાં નમ્રતા, દરેકથી વિનય અને અહંકાર રહિત આચરણ રાખવું.
-                            </div>
-                        </li>
-                        <li>
-                            <i class="fas fa-seedling"></i>
-                            <div>
-                                <strong>૩. કર્મયોગ અને સજીવ ખેતી (Karma Yoga):</strong><br>
-                                ધરતી માતાની સેવા, પ્રાકૃતિક ખેતી અને પ્રામાણિક પરિશ્રમ સાથે પ્રભુનું સ્મરણ કરવું.
-                            </div>
-                        </li>
-                        <li>
-                            <i class="fas fa-dove"></i>
-                            <div>
-                                <strong>૪. જીવમાત્ર પ્રત્યે કરુણા (Compassion):</strong><br>
-                                પશુ-પક્ષીઓ માટે પાણીના હવાડા, ચબૂતરા અને દરેક જીવમાં પરમાત્માના દર્શન કરવા.
-                            </div>
-                        </li>
+                        <li><i class="fas fa-sun"></i> <div><strong>૧. આત્મ-ચિંતન:</strong> "હું કોણ છું?" નો ભીતરથી વિચાર કરવો.</div></li>
+                        <li><i class="fas fa-heart"></i> <div><strong>૨. કથની કરતાં કરણી:</strong> નમ્રતા અને અહંકાર રહિત આચરણ રાખવું.</div></li>
+                        <li><i class="fas fa-seedling"></i> <div><strong>૩. કર્મયોગ અને સજીવ ખેતી:</strong> પ્રાકૃતિક ખેતી સાથે પ્રભુનું સ્મરણ કરવું.</div></li>
+                        <li><i class="fas fa-dove"></i> <div><strong>૪. જીવમાત્ર પ્રત્યે કરુણા:</strong> પશુ-પક્ષીઓ માટે પાણીના હવાડા અને ચબૂતરા બનાવવા.</div></li>
                     </ul>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Bhajan & Santvani Section -->
+    <!-- Bhajans -->
     <section id="bhajans" class="bhajan-section">
         <div class="container">
             <div class="section-header">
-                <span data-gu="ઓડિયો અને વીડિયો સંગ્રહ" data-en="Audio & Video Archive">ઓડિયો અને વીડિયો સંગ્રહ</span>
-                <h2 data-gu="સ્વમુખે ગાયેલા ભજનો અને સંતવાણી" data-en="Original Bhajans & Santvani">સ્વમુખે ગાયેલા ભજનો અને સંતવાણી</h2>
+                <span>ઓડિયો અને વીડિયો સંગ્રહ</span>
+                <h2>સ્વમુખે ગાયેલા ભજનો અને સંતવાણી</h2>
                 <div class="divider"></div>
             </div>
-
             <div class="bhajan-grid">
                 <div class="bhajan-card">
                     <div>
@@ -903,160 +277,112 @@
                         <h3>ધર્મ વિચારો રે & હું કોણ છું</h3>
                         <p>શ્રીમદ્ જેશીંગબાપાના પોતાના દિવ્ય કંઠે ગવાયેલા દુર્લભ ભજનો અને આત્મજ્ઞાનની સંતવાણી.</p>
                     </div>
-                    <a href="https://www.youtube.com/results?search_query=Shrimad+Jeshingbapa+Swa+mukhe+Gayela+Bhajan" target="_blank" class="yt-link">
-                        <i class="fab fa-youtube"></i> YouTube પર સાંભળો
-                    </a>
+                    <a href="https://www.youtube.com/results?search_query=Shrimad+Jeshingbapa+Swa+mukhe+Gayela+Bhajan" target="_blank" class="yt-link"><i class="fab fa-youtube"></i> YouTube પર સાંભળો</a>
                 </div>
-
                 <div class="bhajan-card">
                     <div>
                         <span class="bhajan-tag">પ્રચલિત ભજનમાળા</span>
                         <h3>કેમ ભૂલું ઉપકારો & હીરલાનો વ્યાપાર</h3>
-                        <p>સદગુરુ મહિમા અને ભક્તિભાવથી ભરપૂર પદો — "પૂરણ કરજો", "ભક્તિ કરતા છૂટે નહીં", "મનમાં ડર પણ ના લાગે".</p>
+                        <p>સદગુરુ મહિમા અને ભક્તિભાવથી ભરપૂર પદો — "પૂરણ કરજો", "ભક્તિ કરતા છૂટે નહીં".</p>
                     </div>
-                    <a href="https://www.youtube.com/results?search_query=Shrimad+Jeshingbapa+Bhajan" target="_blank" class="yt-link">
-                        <i class="fab fa-youtube"></i> ભજન પ્લેલિસ્ટ જુઓ
-                    </a>
+                    <a href="https://www.youtube.com/results?search_query=Shrimad+Jeshingbapa+Bhajan" target="_blank" class="yt-link"><i class="fab fa-youtube"></i> ભજન પ્લેલિસ્ટ જુઓ</a>
                 </div>
-
                 <div class="bhajan-card">
                     <div>
                         <span class="bhajan-tag">જીવનદર્શન અને આરતી</span>
-                        <h3>શ્રીમદ્ જેશીંગબાપા આરતી અને જીવનદર્શન</h3>
-                        <p>ગાંઠીયોલ સ્મૃતિ મંદિરની આરતી, પ્રાણ પ્રતિષ્ઠા મહોત્સવ અને વરિષ્ઠ સંતો (સાધુ મોરારજી, લખુ દાદા, તુલસીભાઈ) નો સત્સંગ.</p>
+                        <h3>આરતી અને જીવનદર્શન</h3>
+                        <p>ગાંઠીયોલ સ્મૃતિ મંદિરની આરતી, પ્રાણ પ્રતિષ્ઠા મહોત્સવ અને સંતોનો સત્સંગ.</p>
                     </div>
-                    <a href="https://www.youtube.com/results?search_query=Shrimad+Jeshingbapa+Jivandarshan" target="_blank" class="yt-link">
-                        <i class="fab fa-youtube"></i> જીવનદર્શન વીડિયો જુઓ
-                    </a>
+                    <a href="https://www.youtube.com/results?search_query=Shrimad+Jeshingbapa+Jivandarshan" target="_blank" class="yt-link"><i class="fab fa-youtube"></i> જીવનદર્શન વીડિયો જુઓ</a>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Seva & Charitable Work -->
-    <section id="seva">
+    <!-- Seva -->
+    <section id="seva" class="seva-section">
         <div class="container">
             <div class="section-header">
-                <span data-gu="માનવતા અને જીવદયા" data-en="Humanity & Animal Welfare">માનવતા અને જીવદયા</span>
-                <h2 data-gu="સેવાકીય પ્રવૃત્તિઓ" data-en="Charitable Initiatives">સેવાકીય પ્રવૃત્તિઓ</h2>
-                <div class="divider"></div>
+                <span style="color: var(--accent-teal);">માનવતા અને જીવદયા</span>
+                <h2>સેવાકીય પ્રવૃત્તિઓ</h2>
+                <div class="divider" style="background: linear-gradient(90deg, #0f766e, #2dd4bf);"></div>
             </div>
-
             <div class="seva-grid">
                 <div class="seva-card">
                     <div class="seva-icon"><i class="fas fa-hospital"></i></div>
                     <h3>શ્રીમદ્ જેશીંગબાપા હોસ્પિટલ</h3>
-                    <p>ગાંઠીયોલ / બડોલી (સાબરકાંઠા) ખાતે રાહત દરે આંખ, દાંત, જનરલ સર્જરી, ઓર્થોપેડિક, ગાયનેક અને ઈમરજન્સી આરોગ્ય સેવાઓ.</p>
+                    <p>ગાંઠીયોલ / બડોલી ખાતે રાહત દરે આંખ, દાંત, જનરલ સર્જરી અને ઈમરજન્સી સેવાઓ.</p>
                 </div>
-
                 <div class="seva-card">
                     <div class="seva-icon"><i class="fas fa-water"></i></div>
-                    <h3>શ્રીમદ્ જેશીંગબાપા હવાડા પરિવાર</h3>
-                    <p>ગુજરાત અને રાજસ્થાનના વિવિધ ગામો (બનાસકાંઠા, સાબરકાંઠા વગેરે) માં ગૌમાતા અને અબોલ પશુઓ માટે પાણીના હવાડાનું નિર્માણ.</p>
+                    <h3>હવાડા પરિવાર</h3>
+                    <p>ગુજરાત અને રાજસ્થાનમાં ગૌમાતા અને અબોલ પશુઓ માટે પાણીના હવાડાનું નિર્માણ.</p>
                 </div>
-
                 <div class="seva-card">
                     <div class="seva-icon"><i class="fas fa-dove"></i></div>
-                    <h3>પક્ષીઘર અને જીવસેવા</h3>
-                    <p>પક્ષીઓ માટે ચબૂતરા, માળા અને 'જીવસેવક પરિવાર' ના સહયોગથી નિયમિત અબોલ જીવોને ચણ, રોટલી અને દૂધની સેવા.</p>
+                    <h3>જીવસેવક પરિવાર</h3>
+                    <p>6.7K+ સભ્યો સાથે પક્ષીઘર, ચબૂતરા અને દૈનિક અબોલ જીવોની સેવા.</p>
                 </div>
-
                 <div class="seva-card">
                     <div class="seva-icon"><i class="fas fa-leaf"></i></div>
                     <h3>સજીવ ખેતી અભિયાન</h3>
-                    <p>ઝેરમુક્ત અને પ્રાકૃતિક ખેતી દ્વારા જમીન અને માનવ સ્વાસ્થ્યની રક્ષા માટે ખેડૂતોને માર્ગદર્શન અને પ્રેરણા.</p>
+                    <p>ઝેરમુક્ત પ્રાકૃતિક ખેતી દ્વારા જમીન અને માનવ સ્વાસ્થ્યની રક્ષા.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Books & Literature -->
+    <!-- Books -->
     <section id="books" class="books-section">
         <div class="container">
             <div class="section-header">
-                <span data-gu="જ્ઞાન ભંડાર" data-en="Sacred Literature">જ્ઞાન ભંડાર</span>
-                <h2 data-gu="પ્રકાશિત પુસ્તકો અને સાહિત્ય" data-en="Published Books & Collections">પ્રકાશિત પુસ્તકો અને સાહિત્ય</h2>
+                <span>જ્ઞાન ભંડાર</span>
+                <h2>પ્રકાશિત પુસ્તકો અને સાહિત્ય</h2>
                 <div class="divider"></div>
             </div>
-
             <div class="books-grid">
                 <div class="book-box">
                     <div class="book-icon"><i class="fas fa-book-open"></i></div>
                     <div>
                         <h3>સંતવાણી ગ્રંથમાળા (ભાગ ૧ થી ૧૦)</h3>
-                        <p>શ્રીમદ્ જેશીંગબાપાના આધ્યાત્મિક પ્રવચનો, બોધવચનો અને આત્મ-ચિંતનનો અણમોલ સંગ્રહ.</p>
+                        <p>શ્રીમદ્ જેશીંગબાપાના આધ્યાત્મિક પ્રવચનો અને બોધવચનોનો અણમોલ સંગ્રહ.</p>
                     </div>
                 </div>
-
                 <div class="book-box">
                     <div class="book-icon"><i class="fas fa-scroll"></i></div>
                     <div>
                         <h3>ભજન અને કીર્તન સંગ્રહ</h3>
-                        <p>બાપાના સ્વરચિત ભજનો, આરતી અને સત્સંગમાં ગવાતા પદોની ગુજરાતી ભજનમાળા.</p>
+                        <p>બાપાના સ્વરચિત ભજનો, આરતી અને સત્સંગમાં ગવાતા પદોની ભજનમાળા.</p>
                     </div>
                 </div>
-
                 <div class="book-box">
                     <div class="book-icon"><i class="fas fa-book"></i></div>
                     <div>
                         <h3>જીવનદર્શન અને મોક્ષમાર્ગ</h3>
-                        <p>જન્મ શતાબ્દી વિશેષાંક અને મોક્ષમાર્ગ પુસ્તિકાઓ — જે સ્મૃતિ મંદિર આશ્રમ (ગાંઠીયોલ) ખાતેથી પ્રાપ્ત થાય છે.</p>
+                        <p>જન્મ શતાબ્દી વિશેષાંક અને મોક્ષમાર્ગ પુસ્તિકાઓ (ગાંઠીયોલ આશ્રમથી ઉપલબ્ધ).</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Photo Gallery -->
+    <!-- Auto HD Photo Gallery -->
     <section id="gallery">
         <div class="container">
             <div class="section-header">
-                <span data-gu="દર્શન અને સ્મૃતિઓ" data-en="Memories & Darshan">દર્શન અને સ્મૃતિઓ</span>
-                <h2 data-gu="ફોટો ગેલેરી" data-en="Photo Gallery">ફોટો ગેલેરી</h2>
+                <span>દર્શન અને સ્મૃતિઓ</span>
+                <h2>શ્રીમદ્ જેશીંગબાપા HD ફોટો ગેલેરી</h2>
                 <div class="divider"></div>
+                <p style="margin-top:8px; color:var(--text-muted);">ફોટા પર ક્લિક કરીને HD માં જુઓ, Download કરો અને WhatsApp, Facebook કે Instagram પર શેર કરો</p>
             </div>
-
-            <div class="gallery-tabs">
-                <button class="tab-btn active" onclick="filterGallery('all', this)">બધા ફોટા</button>
-                <button class="tab-btn" onclick="filterGallery('mandir', this)">સ્મૃતિ મંદિર</button>
-                <button class="tab-btn" onclick="filterGallery('rare', this)">દુર્લભ તસવીરો</button>
-                <button class="tab-btn" onclick="filterGallery('seva', this)">હવાડા અને સેવા</button>
-            </div>
-
-            <div class="gallery-grid" id="galleryGrid">
-                <!-- નોંધ: તમારા Facebook પરના ફોટા ડાઉનલોડ કરીને નીચેની img src માં ફાઈલનું નામ મૂકી શકો છો -->
-                <div class="gallery-item" data-category="mandir">
-                    <div class="gallery-placeholder">
-                        <img src="mandir1.jpg" onerror="this.style.display='none'; this.parentElement.innerHTML='<i class=\'fas fa-gopuram fa-3x\'></i><br><small>અહીં mandir1.jpg ફોટો મૂકો</small>'" alt="સ્મૃતિ મંદિર ગાંઠીયોલ">
-                    </div>
-                    <div class="gallery-caption">શ્રીમદ્ જેશીંગબાપા સ્મૃતિ મંદિર, ગાંઠીયોલ</div>
-                </div>
-
-                <div class="gallery-item" data-category="mandir">
-                    <div class="gallery-placeholder">
-                        <img src="samadhi.jpg" onerror="this.style.display='none'; this.parentElement.innerHTML='<i class=\'fas fa-place-of-worship fa-3x\'></i><br><small>અહીં samadhi.jpg ફોટો મૂકો</small>'" alt="સમાધિ મંદિર">
-                    </div>
-                    <div class="gallery-caption">સમાધિ મંદિર અને સત્સંગ હોલ દર્શન</div>
-                </div>
-
-                <div class="gallery-item" data-category="rare">
-                    <div class="gallery-placeholder">
-                        <img src="rare1.jpg" onerror="this.style.display='none'; this.parentElement.innerHTML='<i class=\'fas fa-camera-retro fa-3x\'></i><br><small>અહીં rare1.jpg ફોટો મૂકો</small>'" alt="દુર્લભ તસવીર">
-                    </div>
-                    <div class="gallery-caption">સંતમંડળી સાથે બાપાની દુર્લભ સ્મૃતિ</div>
-                </div>
-
-                <div class="gallery-item" data-category="seva">
-                    <div class="gallery-placeholder">
-                        <img src="hawada.jpg" onerror="this.style.display='none'; this.parentElement.innerHTML='<i class=\'fas fa-hand-holding-heart fa-3x\'></i><br><small>અહીં hawada.jpg ફોટો મૂકો</small>'" alt="હવાડા સેવા">
-                    </div>
-                    <div class="gallery-caption">શ્રીમદ્ જેશીંગબાપા હવાડા પરિવાર સેવા કાર્ય</div>
-                </div>
+            <div class="gallery-grid" id="homeGalleryGrid"></div>
+            <div style="text-align:center; margin-top:2rem;">
+                <a href="pages/gallery.html" class="btn btn-primary"><i class="fas fa-images"></i> બધા જ ફોટા જુઓ (HD ગેલેરી)</a>
             </div>
         </div>
     </section>
 
-    <!-- Temple & Visit Info -->
+    <!-- Temple & Location -->
     <section id="temple" class="temple-section">
         <div class="container">
             <div class="section-header">
@@ -1064,27 +390,15 @@
                 <h2>સ્મૃતિ મંદિર અને સમાધિ સ્થાન દર્શન</h2>
                 <div class="divider"></div>
             </div>
-
             <div class="temple-grid">
                 <div class="temple-info-box">
                     <h3><i class="fas fa-map-marker-alt"></i> સરનામું અને દર્શન માહિતી</h3>
                     <p><strong>સ્થળ:</strong> શ્રીમદ્ જેશીંગબાપા સ્મૃતિ મંદિર અને સમાધિ સ્થાન, મુ. ગાંઠીયોલ (ગોધામજી), તા. ઈડર, જિ. સાબરકાંઠા, ગુજરાત.</p>
                     <p><strong>મુખ્ય ઉત્સવો:</strong> ગુરુ પૂર્ણિમા મહોત્સવ, જન્મ જયંતિ (૨૩ ઓગસ્ટ), પાટોત્સવ અને નિયમિત સત્સંગ-ભજન.</p>
-                    <p><strong>કેવી રીતે પહોંચવું:</strong> ઈડર અને હિંમતનગરથી ગાંઠીયોલ પહોંચવા માટે બસ તથા ખાનગી વાહનોની સરળ સુવિધા ઉપલબ્ધ છે.</p>
-                    <a href="https://maps.google.com/?q=Shrimad+Jeshingbapa+Samadhi+Ganthiyol+Gujarat" target="_blank" class="btn btn-primary" style="margin-top: 1rem;">
-                        <i class="fas fa-directions"></i> Google Map પર રસ્તો જુઓ
-                    </a>
+                    <a href="https://maps.google.com/?q=Shrimad+Jeshingbapa+Samadhi+Ganthiyol+Gujarat" target="_blank" class="btn btn-primary" style="margin-top:1rem;"><i class="fas fa-directions"></i> Google Map પર રસ્તો જુઓ</a>
                 </div>
-
                 <div class="map-frame">
-                    <iframe 
-                        src="https://www.google.com/maps?q=Shrimad+Jeshingbapa+Samadhi+Ganthiyol+Gujarat&output=embed" 
-                        width="100%" 
-                        height="100%" 
-                        style="border:0;" 
-                        allowfullscreen="" 
-                        loading="lazy">
-                    </iframe>
+                    <iframe src="https://www.google.com/maps?q=Shrimad+Jeshingbapa+Samadhi+Ganthiyol+Gujarat&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
                 </div>
             </div>
         </div>
@@ -1095,64 +409,49 @@
         <div class="footer-grid">
             <div class="footer-col">
                 <h3>શ્રીમદ્ જેશીંગબાપા</h3>
-                <p>“રામ રામ. મારું કામ બસ સેવાનું છે.” — જેશીંગબાપાના વિચારો, સંતવાણી, ભજનો અને સેવાકાર્યોને જન-જન સુધી પહોંચાડવાનું ડિજિટલ માધ્યમ.</p>
+                <p>“રામ રામ. મારું કામ બસ સેવાનું છે.” — બાપાના વિચારો, સંતવાણી, ભજનો અને સેવાકાર્યોને જન-જન સુધી પહોંચાડવાનું ડિજિટલ માધ્યમ.</p>
                 <div class="social-links">
                     <a href="https://www.facebook.com/profile.php?id=100040659262645" target="_blank" title="Facebook Page"><i class="fab fa-facebook-f"></i></a>
                     <a href="https://www.youtube.com/results?search_query=Shrimad+Jeshingbapa" target="_blank" title="YouTube Channel"><i class="fab fa-youtube"></i></a>
                     <a href="https://maps.google.com/?q=Shrimad+Jeshingbapa+Samadhi+Ganthiyol+Gujarat" target="_blank" title="Location"><i class="fas fa-map-marker-alt"></i></a>
                 </div>
             </div>
-
             <div class="footer-col">
-                <h3>ઝડપી લિંક્સ</h3>
-                <p><a href="#quotes" style="color: #d6c5bc; text-decoration: none;">• અમૃત વચનો</a></p>
-                <p><a href="#biography" style="color: #d6c5bc; text-decoration: none;">• જીવનદર્શન</a></p>
-                <p><a href="#bhajans" style="color: #d6c5bc; text-decoration: none;">• ભજન અને સંતવાણી</a></p>
-                <p><a href="#seva" style="color: #d6c5bc; text-decoration: none;">• હવાડા પરિવાર અને હોસ્પિટલ</a></p>
+                <h3>વેબસાઇટ પેજીસ</h3>
+                <a href="pages/biography.html">• જીવનચરિત્ર (About Us)</a>
+                <a href="pages/events.html">• મેળાવડો અને ફોટો અપલોડ</a>
+                <a href="pages/santvani.html">• ભજન અને સંતવાણી</a>
+                <a href="pages/seva.html">• સેવાકાર્યો અને હવાડા</a>
+                <a href="pages/books.html">• સાહિત્ય અને પુસ્તકો</a>
             </div>
-
             <div class="footer-col">
-                <h3>તીર્થધામ સંપર્ક</h3>
-                <p><i class="fas fa-location-dot"></i> મુ. ગાંઠીયોલ (ગોધામજી), તા. ઈડર, જિ. સાબરકાંઠા, ગુજરાત.</p>
-                <p><i class="fas fa-hospital"></i> શ્રીમદ્ જેશીંગબાપા હોસ્પિટલ, ગાંઠીયોલ / બડોલી.</p>
+                <h3>તીર્થધામ અને સુરક્ષા</h3>
+                <p style="margin-bottom:8px;"><i class="fas fa-location-dot"></i> મુ. ગાંઠીયોલ (ગોધામજી), તા. ઈડર, જિ. સાબરકાંઠા.</p>
+                <a href="pages/gallery.html">• HD ફોટો ગેલેરી</a>
+                <a href="pages/contact.html">• સંપર્ક (Contact Us)</a>
+                <a href="pages/contact.html#privacy">• પ્રાઈવસી એન્ડ સિક્યુરિટી પોલિસી</a>
             </div>
         </div>
-
         <div class="footer-bottom">
             <p>© 2026 શ્રીમદ્ જેશીંગબાપા સેવા પરિવાર • જય ગુરુદેવ • રામ રામ 🙏</p>
         </div>
     </footer>
 
-    <!-- JavaScript for Mobile Menu, Gallery Filter & Language Toggle -->
-    <script>
-        function toggleMenu() {
-            document.getElementById('navLinks').classList.toggle('active');
-        }
+    <!-- HD Lightbox Modal -->
+    <div id="hdLightbox" class="lightbox">
+        <button class="lb-close" onclick="closeLightbox()" aria-label="Close">&times;</button>
+        <img id="lbImg" src="" alt="HD Photo">
+        <p id="lbTitle" style="color:white; margin-top:10px; font-weight:700;"></p>
+        <div class="lightbox-actions">
+            <a id="lbDownload" class="lb-btn lb-download" download><i class="fas fa-download"></i> HD Download</a>
+            <a id="lbWhatsApp" class="lb-btn lb-wa" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+            <a id="lbFacebook" class="lb-btn lb-fb" target="_blank"><i class="fab fa-facebook-f"></i> Facebook</a>
+            <button class="lb-btn lb-ig" onclick="shareInstagram()"><i class="fab fa-instagram"></i> Instagram</button>
+        </div>
+    </div>
 
-        // Gallery Filter
-        function filterGallery(category, btn) {
-            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-
-            document.querySelectorAll('.gallery-item').forEach(item => {
-                if (category === 'all' || item.getAttribute('data-category') === category) {
-                    item.style.display = 'block';
-                } else {
-                    item.style.display = 'none';
-                }
-            });
-        }
-
-        // Simple Gujarati / English Toggle
-        let currentLang = 'gu';
-        function toggleLanguage() {
-            currentLang = currentLang === 'gu' ? 'en' : 'gu';
-            document.getElementById('langToggle').innerText = currentLang === 'gu' ? 'English' : 'ગુજરાતી';
-
-            document.querySelectorAll('[data-gu]').forEach(el => {
-                el.innerText = el.getAttribute(`data-${currentLang}`);
-            });
-        }
-    </script>
+    <!-- External JS -->
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/gallery.js"></script>
 </body>
 </html>
