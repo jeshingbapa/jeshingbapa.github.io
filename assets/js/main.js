@@ -4,17 +4,14 @@ function toggleMenu() {
     if (nav) nav.classList.toggle('active');
 }
 
-// XSS Sanitizer Helper (High Security)
-function sanitizeText(str) {
-    const div = document.createElement('div');
-    div.textContent = str;
-    return div.innerHTML;
-}
+// Gujarati / English Toggle
+let currentLang = 'gu';
+function toggleLanguage() {
+    currentLang = currentLang === 'gu' ? 'en' : 'gu';
+    const btn = document.getElementById('langToggle');
+    if (btn) btn.innerText = currentLang === 'gu' ? 'English' : 'ગુજરાતી';
 
-// Disable right-click on gallery images optionally (basic image protection)
-document.addEventListener('contextmenu', function (e) {
-    if (e.target.tagName === 'IMG' && e.target.closest('.gallery-card')) {
-        // Users can still use the official HD Download button
-        e.preventDefault();
-    }
-});
+    document.querySelectorAll('[data-gu]').forEach(el => {
+        el.innerText = el.getAttribute(`data-${currentLang}`);
+    });
+}
