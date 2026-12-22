@@ -52,7 +52,32 @@ function shareInstagram() {
         alert('ફોટાની લિંક કોપી થઈ ગઈ છે! હવે Instagram ખોલીને શેર કરો.');
     });
 }
+// ===== SMOOTH PHOTO MARQUEE =====
+function loadMarquee() {
+    const track = document.getElementById('photoMarqueeTrack');
+    if (!track) return;
 
+    let items = '';
+    // પહેલા 20 ફોટાને સતત ફરતી પટ્ટીમાં લોડ કરો
+    for (let i = 1; i <= 20; i++) {
+        const src = `${galleryPath}jeshingbapa_${i}.jpeg`;
+        items += `
+            <div class="marquee-item" onclick="openLightbox('${src}', 'શ્રીમદ્ જેશીંગબાપા - તસવીર #${i}')">
+                <img src="${src}" alt="શ્રીમદ્ જેશીંગબાપા ${i}" loading="lazy"
+                     onerror="this.parentElement.style.display='none';">
+            </div>
+        `;
+    }
+    // અનંત (Infinite) સ્મૂધ લૂપ માટે બે વાર ઉમેરો
+    track.innerHTML = items + items;
+}
+
+// Auto-run on page load
+document.addEventListener('DOMContentLoaded', () => {
+    renderGallery('homeGalleryGrid', 12);
+    renderGallery('fullGalleryGrid', totalGalleryPhotos);
+    loadMarquee();
+});
 // Auto-run on page load
 document.addEventListener('DOMContentLoaded', () => {
     renderGallery('homeGalleryGrid', 12);          // હોમ પેજ પર ૧૨ ફોટા
