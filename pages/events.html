@@ -29,44 +29,45 @@
         </div>
     </header>
 
-    <div class="page-banner" style="background: linear-gradient(135deg, #4c1d95, #6b21a8, #9333ea);">
+    <div class="page-banner">
         <h1>🎉 આગામી પાવન મેળાવડો અને ઉત્સવ</h1>
-        <p>મેળાવડાની આમંત્રણ પત્રિકાઓ, વિગતો અને ભક્તો દ્વારા અપલોડ કરેલા ફોટા/વીડિયો</p>
+        <p>આમંત્રણ પત્રિકાઓ, વિગતો અને ભક્તો દ્વારા અપલોડ કરેલા ફોટા</p>
     </div>
 
-    <section class="bg-melavada">
+    <section class="melavada-section">
         <div class="container">
-            <div class="grid-4">
-                <div class="melavada-card" onclick="openLightbox('../assets/images/seva/jeshingbapa_meravada_1.jpeg', 'મેળાવડો પત્રિકા ૧')">
-                    <img src="../assets/images/seva/jeshingbapa_meravada_1.jpeg" alt="મેળાવડો 1"><div class="caption">પત્રિકા - ૧</div>
+            <div class="melavada-grid">
+                <div class="melavada-card" onclick="openLightbox('../assets/images/seva/jeshingbapa_meravad_1.jpeg', 'મેળાવડો પત્રિકા ૧')">
+                    <img src="../assets/images/seva/jeshingbapa_meravad_1.jpeg" onerror="this.src='../assets/images/seva/jeshingbapa_meravada_1.jpeg'" alt="મેળાવડો 1">
+                    <div class="caption">આમંત્રણ પત્રિકા - ૧</div>
                 </div>
                 <div class="melavada-card" onclick="openLightbox('../assets/images/seva/jeshingbapa_meravada_2.jpeg', 'મેળાવડો પત્રિકા ૨')">
-                    <img src="../assets/images/seva/jeshingbapa_meravada_2.jpeg" alt="મેળાવડો 2"><div class="caption">પત્રિકા - ૨</div>
+                    <img src="../assets/images/seva/jeshingbapa_meravada_2.jpeg" alt="મેળાવડો 2">
+                    <div class="caption">આમંત્રણ પત્રિકા - ૨</div>
                 </div>
                 <div class="melavada-card" onclick="openLightbox('../assets/images/seva/jeshingbapa_meravada_3.jpeg', 'મેળાવડો પત્રિકા ૩')">
-                    <img src="../assets/images/seva/jeshingbapa_meravada_3.jpeg" alt="મેળાવડો 3"><div class="caption">પત્રિકા - ૩</div>
+                    <img src="../assets/images/seva/jeshingbapa_meravada_3.jpeg" alt="મેળાવડો 3">
+                    <div class="caption">આમંત્રણ પત્રિકા - ૩</div>
                 </div>
                 <div class="melavada-card" onclick="openLightbox('../assets/images/seva/jeshingbapa_meravada_4.jpeg', 'મેળાવડો પત્રિકા ૪')">
-                    <img src="../assets/images/seva/jeshingbapa_meravada_4.jpeg" alt="મેળાવડો 4"><div class="caption">પત્રિકા - ૪</div>
+                    <img src="../assets/images/seva/jeshingbapa_meravada_4.jpeg" alt="મેળાવડો 4">
+                    <div class="caption">આમંત્રણ પત્રિકા - ૪</div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Public Upload & Admin Approval Section -->
     <section id="uploadSection">
         <div class="container">
             <div class="section-header">
                 <span>ભક્તો માટે વિશેષ સુવિધા</span>
-                <h2>મેળાવડાના ફોટા / વીડિયો અપલોડ કરો</h2>
+                <h2>મેળાવડાના ફોટા અપલોડ કરો</h2>
                 <div class="divider"></div>
-                <p style="margin-top:8px; color:var(--text-muted);">સુરક્ષાના કારણોસર તમે અપલોડ કરેલા ફોટા <strong>એડમિન એપ્રુવલ</strong> આપ્યા પછી જ વેબસાઇટ પર પબ્લિકને દેખાશે.</p>
             </div>
 
             <div class="grid-2">
-                <!-- Public Form -->
                 <div class="form-box">
-                    <h3 style="margin-bottom:1rem; color:var(--primary-dark);"><i class="fas fa-upload"></i> ફોટો / વીડિયો સબમિટ કરો</h3>
+                    <h3 style="margin-bottom:1rem;"><i class="fas fa-upload"></i> ફોટો સબમિટ કરો</h3>
                     <form id="eventUploadForm">
                         <div class="form-group">
                             <label>તમારું નામ</label>
@@ -78,35 +79,45 @@
                         </div>
                         <div class="form-group">
                             <label>ફોટો પસંદ કરો (JPG/PNG)</label>
-                            <input type="file" id="uploadFile" class="form-control" accept="image/*,video/*" required>
+                            <input type="file" id="uploadFile" class="form-control" accept="image/*" required>
                         </div>
                         <div class="form-group">
                             <label>ટૂંકી નોંધ / કેપ્શન</label>
                             <input type="text" id="uploadCaption" class="form-control" placeholder="દા.ત. મેળાવડામાં સત્સંગ દર્શન">
                         </div>
-                        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">
-                            <i class="fas fa-paper-plane"></i> એપ્રુવલ માટે મોકલો
+                        <button type="submit" class="btn btn-primary" style="width:100%;">
+                            <i class="fas fa-paper-plane"></i> સબમિટ કરો (એપ્રુવલ / લાઈવ)
                         </button>
                     </form>
-                    <p id="uploadMsg" style="margin-top:12px; font-weight:700; color:green;"></p>
+                    <p id="uploadMsg" style="margin-top:12px; font-weight:700; color:#15803d;"></p>
                 </div>
 
-                <!-- Admin Approval Panel (Demo for Static GitHub Pages) -->
-                <div class="form-box" style="background:#fff7ed; border-color:#fdba74;">
-                    <h3 style="margin-bottom:1rem; color:#9a3412;"><i class="fas fa-shield-alt"></i> એડમિન એપ્રુવલ પેનલ</h3>
-                    <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:1rem;">
-                        અહીં પેન્ડિંગ ફોટા દેખાશે. <strong>નોંધ:</strong> GitHub Pages સ્ટેટિક હોવાથી બધા જ ભક્તોને કાયમી દેખાડવા માટે ગૂગલ ડ્રાઈવ/ફોર્મ અથવા Firebase કનેક્ટ કરી શકાય છે.
+                <div class="form-box" style="background:#f8fafc; border-color:#cbd5e1;">
+                    <h3 style="margin-bottom:0.8rem;"><i class="fas fa-shield-alt"></i> એડમિન એપ્રુવલ પેનલ</h3>
+                    <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:1rem;">
+                        અહીં પેન્ડિંગ ફોટા દેખાશે. <strong>એપ્રુવ</strong> કરતાં જ ફોટો નીચે લાઈવ થઈ જશે.
                     </p>
                     <div id="adminPendingList"></div>
                 </div>
             </div>
 
             <div style="margin-top:3rem;">
-                <h3 style="text-align:center; margin-bottom:1.5rem; color:var(--primary-dark);">✅ એપ્રુવ થયેલા ભક્તોના ફોટા</h3>
+                <h3 style="text-align:center; margin-bottom:1.5rem; color:var(--primary);">✅ લાઈવ થયેલા ભક્તોના ફોટા</h3>
                 <div class="gallery-grid" id="approvedPublicGallery"></div>
             </div>
         </div>
     </section>
+
+    <div id="hdLightbox" class="lightbox">
+        <button class="lb-close" onclick="closeLightbox()">&times;</button>
+        <img id="lbImg" src="" alt="HD Photo">
+        <p id="lbTitle" style="color:#fff; margin-top:10px; font-weight:700;"></p>
+        <div class="lightbox-actions">
+            <a id="lbDownload" class="lb-btn lb-download" download><i class="fas fa-download"></i> HD Download</a>
+            <a id="lbWhatsApp" class="lb-btn lb-wa" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+            <a id="lbFacebook" class="lb-btn lb-fb" target="_blank"><i class="fab fa-facebook-f"></i> Facebook</a>
+        </div>
+    </div>
 
     <script src="../assets/js/main.js"></script>
     <script src="../assets/js/gallery.js"></script>
@@ -124,14 +135,14 @@
                 const uploads = getUploads();
                 uploads.push({
                     id: Date.now(),
-                    name: sanitizeText(document.getElementById('uploaderName').value),
-                    village: sanitizeText(document.getElementById('uploaderVillage').value),
-                    caption: sanitizeText(document.getElementById('uploadCaption').value),
+                    name: document.getElementById('uploaderName').value,
+                    village: document.getElementById('uploaderVillage').value,
+                    caption: document.getElementById('uploadCaption').value,
                     img: evt.target.result,
                     approved: false
                 });
                 saveUploads(uploads);
-                document.getElementById('uploadMsg').textContent = '✅ તમારો ફોટો સફળતાપૂર્વક મોકલાયો છે. એડમિન એપ્રુવલ પછી અહીં દેખાશે.';
+                document.getElementById('uploadMsg').textContent = '✅ તમારો ફોટો સફળતાપૂર્વક સબમિટ થયો છે! એડમિન પેનલમાં જુઓ.';
                 e.target.reset();
                 renderUploads();
             };
@@ -139,33 +150,31 @@
         });
 
         function approveItem(id) {
-            const uploads = getUploads().map(u => u.id === id ? { ...u, approved: true } : u);
-            saveUploads(uploads);
+            saveUploads(getUploads().map(u => u.id === id ? { ...u, approved: true } : u));
             renderUploads();
         }
         function deleteItem(id) {
-            const uploads = getUploads().filter(u => u.id !== id);
-            saveUploads(uploads);
+            saveUploads(getUploads().filter(u => u.id !== id));
             renderUploads();
         }
 
         function renderUploads() {
             const uploads = getUploads();
-            const pendingEl = document.getElementById('adminPendingList');
-            const approvedEl = document.getElementById('approvedPublicGallery');
-
             const pending = uploads.filter(u => !u.approved);
-            pendingEl.innerHTML = pending.length === 0 ? '<p>હાલ કોઈ પેન્ડિંગ ફોટો નથી.</p>' : pending.map(u => `
-                <div style="display:flex; gap:10px; align-items:center; background:white; padding:10px; border-radius:10px; margin-bottom:10px; border:1px solid #fed7aa;">
-                    <img src="${u.img}" style="width:60px; height:60px; object-fit:cover; border-radius:8px;">
-                    <div style="flex:1; font-size:0.85rem;"><strong>${u.name}</strong> (${u.village})<br>${u.caption}</div>
-                    <button onclick="approveItem(${u.id})" class="btn btn-teal" style="padding:5px 10px; font-size:0.8rem;">એપ્રુવ</button>
-                    <button onclick="deleteItem(${u.id})" class="btn btn-primary" style="padding:5px 10px; font-size:0.8rem;">ડિલીટ</button>
-                </div>
-            `).join('');
-
             const approved = uploads.filter(u => u.approved);
-            approvedEl.innerHTML = approved.map(u => `
+
+            document.getElementById('adminPendingList').innerHTML = pending.length === 0
+                ? '<p style="color:#64748b;">હાલ કોઈ પેન્ડિંગ ફોટો નથી.</p>'
+                : pending.map(u => `
+                    <div style="display:flex; gap:10px; align-items:center; background:#fff; padding:10px; border-radius:10px; margin-bottom:10px; border:1px solid #cbd5e1;">
+                        <img src="${u.img}" style="width:55px; height:55px; object-fit:cover; border-radius:8px;">
+                        <div style="flex:1; font-size:0.85rem;"><strong>${u.name}</strong> (${u.village})<br>${u.caption}</div>
+                        <button onclick="approveItem(${u.id})" class="btn btn-teal" style="padding:6px 12px; font-size:0.8rem;">એપ્રુવ</button>
+                        <button onclick="deleteItem(${u.id})" class="btn btn-primary" style="padding:6px 12px; font-size:0.8rem;">ડિલીટ</button>
+                    </div>
+                `).join('');
+
+            document.getElementById('approvedPublicGallery').innerHTML = approved.map(u => `
                 <div class="gallery-card" onclick="openLightbox('${u.img}', '${u.caption} - ${u.name}')">
                     <img src="${u.img}" alt="${u.caption}">
                     <div class="gallery-overlay"><span>${u.name}</span><span>${u.village}</span></div>
