@@ -1,19 +1,100 @@
-/* ===== SHRIMAD JESHINGBAPA - MASTER STYLESHEET ===== */
+/* ===== ૧. નવો પ્રોફેશનલ કલર કોડ (Royal Maroon & Gold) ===== */
 :root {
-    --primary: #d9531e;          /* ભગવો / કેસરી */
-    --primary-dark: #a8380b;
-    --primary-light: #ffedd5;
-    --secondary: #f59e0b;        /* સોનેરી */
-    --accent-purple: #6b21a8;    /* મેળાવડા માટે */
-    --accent-blue: #1d4ed8;      /* યુથ ઝોન માટે */
-    --accent-teal: #0f766e;      /* સેવા માટે */
-    --bg-cream: #fffbf5;
+    --primary: #7f1d1d;          /* રોયલ મરૂન */
+    --primary-dark: #450a0a;     /* ડાર્ક મરૂન */
+    --primary-light: #fef2f2;
+    --secondary: #c59b27;        /* એન્ટિક ગોલ્ડ */
+    --accent-purple: #5b21b6;
+    --accent-blue: #1e3a8a;      /* રોયલ નેવી બ્લુ */
+    --accent-teal: #115e59;      /* ડીપ ટીલ */
+    --bg-cream: #faf8f5;         /* ક્લીન આઇવરી */
     --card-bg: #ffffff;
-    --text-dark: #2d1e17;
-    --text-muted: #5c4b43;
-    --border-color: #f3e5d8;
-    --shadow: 0 10px 25px rgba(217, 83, 30, 0.08);
-    --shadow-lg: 0 18px 38px rgba(217, 83, 30, 0.16);
+    --text-dark: #1f1715;
+    --text-muted: #574a44;
+    --border-color: #e7dfd5;
+    --shadow: 0 8px 24px rgba(127, 29, 29, 0.08);
+    --shadow-lg: 0 16px 36px rgba(127, 29, 29, 0.16);
+}
+
+/* ===== ૨. ફોટા જરાય ન કપાય તે માટે (Full Image View) ===== */
+.melavada-card img {
+    width: 100%;
+    height: auto;
+    max-height: 440px;
+    object-fit: contain;         /* આખી પત્રિકા કપાયા વગર દેખાશે */
+    background-color: #f8f5f0;
+    padding: 6px;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.gallery-card {
+    aspect-ratio: 4 / 3;
+    background: #ffffff;
+}
+.gallery-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;         /* બધા ફોટા આખા દેખાશે */
+    background-color: #faf7f2;
+    padding: 4px;
+    transition: transform 0.4s ease;
+}
+
+/* ===== ૩. ચાલતા ફોટાની પટ્ટી (Smooth Photo Marquee) ===== */
+.marquee-section {
+    background: linear-gradient(90deg, #450a0a, #7f1d1d, #450a0a);
+    padding: 2.5rem 0;
+    overflow: hidden;
+    border-top: 3px solid var(--secondary);
+    border-bottom: 3px solid var(--secondary);
+}
+.marquee-title {
+    text-align: center;
+    color: #fde68a;
+    font-size: 1.4rem;
+    font-weight: 800;
+    margin-bottom: 1.5rem;
+}
+.marquee-wrapper {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+}
+.marquee-track {
+    display: flex;
+    gap: 18px;
+    width: max-content;
+    animation: scrollMarquee 35s linear infinite;
+}
+.marquee-track:hover {
+    animation-play-state: paused; /* માઉસ રાખો એટલે ફોટો ઊભો રહે */
+}
+.marquee-item {
+    width: 190px;
+    height: 190px;
+    flex-shrink: 0;
+    background: white;
+    border-radius: 12px;
+    padding: 5px;
+    border: 2px solid var(--secondary);
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.35);
+    transition: transform 0.3s ease;
+}
+.marquee-item:hover {
+    transform: scale(1.08);
+}
+.marquee-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 8px;
+    background: #faf8f5;
+}
+@keyframes scrollMarquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
 }
 
 * {
