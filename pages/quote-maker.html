@@ -70,6 +70,26 @@
             padding-top: 24px;
         }
         .action-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 1.3rem; }
+        .saved-card-actions {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            display: flex;
+            gap: 6px;
+        }
+        .saved-icon-btn {
+            border: none;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            cursor: pointer;
+            color: #fff;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+        }
         @media (max-width: 860px) {
             .maker-grid { grid-template-columns: 1fr; }
             .canvas-wrap { position: static; }
@@ -104,7 +124,7 @@
 
     <div class="page-banner">
         <h1>✨ ડાયનેમિક HD પોસ્ટર & સુવિચાર મેકર</h1>
-        <p>શ્રીમદ્ જેશીંગબાપા (ગાંઠીયોલ) & શ્રીમદ્ રામજીબાપા (ઢોલવાણી) — રોજના રોજ નવા HD પોસ્ટર બનાવો</p>
+        <p>શ્રીમદ્ જેશીંગબાપા (ગાંઠીયોલ) & રામજીબાપા (ઢોલવાણી) — રોજના રોજ નવા HD પોસ્ટર બનાવો</p>
     </div>
 
     <section>
@@ -118,7 +138,7 @@
                             <label><i class="fas fa-om"></i> સંત પસંદ કરો (Auto Default Values)</label>
                             <select id="saintPreset" class="form-control" onchange="switchSaint()">
                                 <option value="jeshingbapa">શ્રીમદ્ જેશીંગબાપા (ગાંઠીયોલ)</option>
-                                <option value="ramjibapa">શ્રીમદ્ રામજીબાપા (ઢોલવાણી)</option>
+                                <option value="ramjibapa">રામજીબાપા (ઢોલવાણી)</option>
                             </select>
                         </div>
                         <div class="form-group" style="margin-bottom:0;">
@@ -287,7 +307,12 @@
 
             <!-- Saved Posters Gallery -->
             <div style="margin-top:3rem;">
-                <h3 style="text-align:center; color:var(--primary); margin-bottom:1.2rem;">📌 બનાવેલા HD પોસ્ટર (વેબસાઇટ પર લાઈવ)</h3>
+                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:1.2rem;">
+                    <h3 style="color:var(--primary); margin:0;">📌 બનાવેલા HD પોસ્ટર (વેબસાઇટ પર લાઈવ)</h3>
+                    <button class="btn btn-primary" style="background:#dc2626; padding:7px 14px; font-size:0.85rem;" onclick="clearAllSaved()">
+                        <i class="fas fa-trash"></i> બધા ડિલીટ કરો
+                    </button>
+                </div>
                 <div class="gallery-grid" id="savedQuotesGrid"></div>
             </div>
         </div>
@@ -298,7 +323,7 @@
         const canvas = document.getElementById('quoteCanvas');
         const ctx = canvas.getContext('2d');
 
-        // ===== બંને બાપા માટે Default Profiles =====
+        // ===== બંને બાપા માટે Default Profiles (રામજીબાપામાં "શ્રીમદ્" વગર) =====
         const SAINT_PROFILES = {
             jeshingbapa: {
                 symbol: 'ॐ',
@@ -317,8 +342,8 @@
             },
             ramjibapa: {
                 symbol: 'ॐ',
-                heading: '🙏 જય શ્રી રામજીબાપા 🙏',
-                author: '- શ્રીમદ્ રામજીબાપા ધોલવાણી',
+                heading: '🙏 જય રામજીબાપા 🙏',
+                author: '- રામજીબાપા ધોલવાણી',
                 footer: 'ramjibapadholvani.github.io • ઢોલવાણી',
                 photo: '../assets/images/main/ramjibapa_main.jpg',
                 fallback: '../assets/images/gallery/jeshingbapa_3.jpeg',
@@ -346,12 +371,10 @@
             document.getElementById('authorInput').value = p.author;
             document.getElementById('footerInput').value = p.footer;
 
-            // Populate slogans dropdown
             const sloganSel = document.getElementById('sloganPreset');
             sloganSel.innerHTML = p.slogans.map((s, i) => `<option value="${i}">${s.replace(/\n/g, ' ').slice(0, 48)}...</option>`).join('');
             document.getElementById('quoteInput').value = p.slogans[0];
 
-            // Load saint photo with fallback
             bapaImg.dataset.fallback = '';
             bapaImg.onload = () => drawCard();
             bapaImg.onerror = () => {
@@ -423,7 +446,6 @@
             const accent = document.getElementById('accentColor').value;
             const bStyle = document.getElementById('borderStyle').value;
 
-            // 1. Background (Gradient or Full Image + Overlay)
             if (hasBgImage && bgImg.complete && bgImg.naturalWidth > 0) {
                 const scale = Math.max(W / bgImg.naturalWidth, H / bgImg.naturalHeight);
                 const dw = bgImg.naturalWidth * scale, dh = bgImg.naturalHeight * scale;
@@ -439,7 +461,6 @@
                 ctx.fillRect(0, 0, W, H);
             }
 
-            // Border Styles
             ctx.save();
             ctx.strokeStyle = accent;
             ctx.lineWidth = 8;
@@ -457,7 +478,6 @@
             }
             ctx.restore();
 
-            // 2. Top Heading
             const symbol = document.getElementById('topSymbol').value.trim();
             const heading = document.getElementById('topHeading').value.trim();
             const hSize = parseInt(document.getElementById('headingSize').value, 10) || 62;
@@ -475,7 +495,6 @@
                 ctx.fillText(heading, W/2, symbol ? 192 : 145);
             }
 
-            // 3. Photo Frame
             const shape = document.getElementById('photoShape').value;
             const r = parseInt(document.getElementById('photoSize').value, 10) || 220;
             const offX = parseInt(document.getElementById('photoOffsetX').value, 10) || 0;
@@ -507,7 +526,6 @@
             }
             ctx.restore();
 
-            // 4. Quote Text
             const text = document.getElementById('quoteInput').value.trim();
             const fontSize = parseInt(document.getElementById('fontSizeInput').value, 10) || 46;
             const tColor = document.getElementById('textColor').value;
@@ -525,7 +543,6 @@
             ctx.fillText('“', 105, startY - 12);
             ctx.fillText('”', W - 105, startY + (lines.length - 1) * lineHeight + 24);
 
-            // 5. Divider & Author Badge
             const divY = Math.max(startY + lines.length * lineHeight + 25, 1110);
             ctx.strokeStyle = accent; ctx.lineWidth = 3;
             ctx.beginPath(); ctx.moveTo(W/2 - 190, divY); ctx.lineTo(W/2 + 190, divY); ctx.stroke();
@@ -542,7 +559,6 @@
             ctx.font = 'bold 36px "Noto Sans Gujarati", sans-serif';
             ctx.fillText(author, W/2, py + 48);
 
-            // 6. Footer (+ Date)
             const showDate = document.getElementById('showDate').checked;
             const dateStr = new Date().toLocaleDateString('gu-IN');
             const fBase = document.getElementById('footerInput').value.trim();
@@ -624,37 +640,37 @@
             document.getElementById('statusMsg').textContent = '✅ પોસ્ટર સેવ થઈ ગયું છે! હોમ પેજ પર પણ દેખાશે.';
             renderSaved();
         }
-function deleteSaved(id) {
-    const list = JSON.parse(localStorage.getItem(SAVED_KEY) || '[]').filter(item => item.id !== id);
-    localStorage.setItem(SAVED_KEY, JSON.stringify(list));
-    renderSaved();
-}
 
-function clearAllSaved() {
-    if (confirm('બધા જ સેવ થયેલા પોસ્ટર ડિલીટ કરવા છે?')) {
-        localStorage.removeItem(SAVED_KEY);
-        renderSaved();
-    }
-}
+        function deleteSaved(id) {
+            if (!confirm('આ પોસ્ટર વેબસાઇટ પરથી ડિલીટ કરવું છે?')) return;
+            const list = JSON.parse(localStorage.getItem(SAVED_KEY) || '[]').filter(item => item.id !== id);
+            localStorage.setItem(SAVED_KEY, JSON.stringify(list));
+            document.getElementById('statusMsg').textContent = '🗑️ પોસ્ટર ડિલીટ થઈ ગયું છે (હોમ પેજ પરથી પણ હટી ગયું).';
+            renderSaved();
+        }
 
-function renderSaved() {
-    const list = JSON.parse(localStorage.getItem(SAVED_KEY) || '[]');
-    document.getElementById('savedQuotesGrid').innerHTML = list.length === 0
-        ? '<p style="text-align:center; color:#64748b;">હાલ કોઈ પોસ્ટર સેવ નથી.</p>'
-        : list.map(item => `
-            <div class="gallery-card" style="position:relative;">
-                <img src="${item.img}" alt="Suvichar Poster">
-                <button onclick="deleteSaved(${item.id})" 
-                        style="position:absolute; top:8px; right:8px; background:#dc2626; color:#fff; border:none; border-radius:50%; width:32px; height:32px; cursor:pointer; font-weight:bold;" 
-                        title="ડિલીટ કરો">✕</button>
-            </div>
-        `).join('');
-}
+        function clearAllSaved() {
+            if (!confirm('બધા જ સેવ થયેલા પોસ્ટર ડિલીટ કરવા છે?')) return;
+            localStorage.removeItem(SAVED_KEY);
+            document.getElementById('statusMsg').textContent = '🗑️ બધા જ પોસ્ટર ડિલીટ થઈ ગયા છે.';
+            renderSaved();
+        }
+
         function renderSaved() {
             const list = JSON.parse(localStorage.getItem(SAVED_KEY) || '[]');
-            document.getElementById('savedQuotesGrid').innerHTML = list.map(item => `
-                <div class="gallery-card"><img src="${item.img}" alt="Suvichar Poster"></div>
-            `).join('');
+            document.getElementById('savedQuotesGrid').innerHTML = list.length === 0
+                ? '<p style="text-align:center; color:#64748b; grid-column:1/-1;">હાલ કોઈ પોસ્ટર સેવ નથી.</p>'
+                : list.map(item => `
+                    <div class="gallery-card" style="position:relative;">
+                        <img src="${item.img}" alt="Suvichar Poster">
+                        <div class="saved-card-actions">
+                            <a href="${item.img}" download="suvichar_${item.id}.jpg" class="saved-icon-btn" style="background:#0f2942;" title="ડાઉનલોડ કરો">
+                                <i class="fas fa-download"></i>
+                            </a>
+                            <button onclick="deleteSaved(${item.id})" class="saved-icon-btn" style="background:#dc2626;" title="ડિલીટ કરો">✕</button>
+                        </div>
+                    </div>
+                `).join('');
         }
 
         document.fonts.ready.then(() => { switchSaint(); renderSaved(); });
