@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>સુવિચાર કાર્ડ મેકર (HD) | શ્રીમદ્ જેશીંગબાપા</title>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@500;700;800&family=Noto+Serif+Devanagari:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;600;700;800&family=Noto+Serif+Devanagari:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="../assets/css/style.css">
     <style>
         .maker-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: 1.05fr 0.95fr;
             gap: 2rem;
             align-items: start;
         }
@@ -21,6 +21,8 @@
             border: 1px solid var(--border);
             box-shadow: var(--shadow-sm);
             text-align: center;
+            position: sticky;
+            top: 90px;
         }
         #quoteCanvas {
             width: 100%;
@@ -29,14 +31,54 @@
             border-radius: 10px;
             box-shadow: 0 8px 24px rgba(0,0,0,0.12);
         }
+        .ctrl-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .ctrl-row-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+        }
+        .section-sub {
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 1rem 0 0.6rem;
+            padding-bottom: 4px;
+            border-bottom: 1.5px solid #e2e8f0;
+        }
+        .color-input {
+            width: 100%;
+            height: 38px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            cursor: pointer;
+            padding: 2px;
+            background: #fff;
+        }
+        .check-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            cursor: pointer;
+            padding-top: 26px;
+        }
         .action-row {
             display: flex;
             flex-wrap: wrap;
             gap: 10px;
-            margin-top: 1.2rem;
+            margin-top: 1.3rem;
         }
         @media (max-width: 850px) {
             .maker-grid { grid-template-columns: 1fr; }
+            .canvas-wrap { position: static; }
+            .ctrl-row, .ctrl-row-3 { grid-template-columns: 1fr; }
+            .check-wrap { padding-top: 6px; }
         }
     </style>
 </head>
@@ -65,8 +107,8 @@
     </header>
 
     <div class="page-banner">
-        <h1>✨ HD સુવિચાર કાર્ડ મેકર</h1>
-        <p>વિપુલભાઈ માટે ખાસ: ફક્ત લખાણ લખો અને સીધો HD ફોટો ડાઉનલોડ કે શેર કરો</p>
+        <h1>✨ HD સુવિચાર કાર્ડ મેકર (Pro)</h1>
+        <p>ફોટો ગોળ/ચોરસ, સાઈઝ, હેડિંગ, કલર, બોલ્ડ અને બેકગ્રાઉન્ડ — બધું જ ડાયનેમિક!</p>
     </div>
 
     <section>
@@ -74,28 +116,101 @@
             <div class="maker-grid">
                 <!-- Controls -->
                 <div class="form-box">
-                    <h3 style="margin-bottom:1rem; color:var(--primary);"><i class="fas fa-pen-nib"></i> સુવિચાર લખો</h3>
-                    
+                    <div class="section-sub">૧. ઉપરનું હેડિંગ (Heading)</div>
+                    <div class="ctrl-row">
+                        <div class="form-group">
+                            <label>ઉપરનું ચિહ્ન (જેમ કે ॐ)</label>
+                            <input type="text" id="topSymbol" class="form-control" value="ॐ" oninput="drawCard()">
+                        </div>
+                        <div class="form-group">
+                            <label>હેડિંગ લખાણ</label>
+                            <input type="text" id="topHeading" class="form-control" value="🙏 राम राम प्रभु 🙏" oninput="drawCard()">
+                        </div>
+                    </div>
+                    <div class="ctrl-row-3">
+                        <div class="form-group">
+                            <label>હેડિંગ સાઈઝ</label>
+                            <input type="range" id="headingSize" min="36" max="80" value="62" style="width:100%;" oninput="drawCard()">
+                        </div>
+                        <div class="form-group">
+                            <label>હેડિંગ કલર</label>
+                            <input type="color" id="headingColor" class="color-input" value="#b45309" oninput="drawCard()">
+                        </div>
+                        <label class="check-wrap">
+                            <input type="checkbox" id="headingBold" checked onchange="drawCard()"> Bold હેડિંગ
+                        </label>
+                    </div>
+
+                    <div class="section-sub">૨. ફોટો સેટિંગ (ગોળ / ચોરસ & સાઈઝ)</div>
+                    <div class="ctrl-row">
+                        <div class="form-group">
+                            <label>ફોટાનો આકાર (Shape)</label>
+                            <select id="photoShape" class="form-control" onchange="drawCard()">
+                                <option value="circle">ગોળ (Circle)</option>
+                                <option value="square">ચોરસ (Square)</option>
+                                <option value="rounded">ગોળ ખૂણાવાળો ચોરસ</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>ફોટાની સાઈઝ (નાનો / મોટો)</label>
+                            <input type="range" id="photoSize" min="150" max="275" value="220" style="width:100%;" oninput="drawCard()">
+                        </div>
+                    </div>
                     <div class="form-group">
-                        <label>મુખ્ય સુવિચાર (ગુજરાતીમાં)</label>
+                        <label>ફોટો બદલો (ઓપ્શનલ)</label>
+                        <input type="file" id="bapaPhotoInput" class="form-control" accept="image/*" onchange="loadCustomPhoto(event)">
+                    </div>
+
+                    <div class="section-sub">૩. મુખ્ય સુવિચાર (Text)</div>
+                    <div class="form-group">
                         <textarea id="quoteInput" class="form-control" rows="4" oninput="drawCard()">આપણો આત્મા જાગૃત થશે,
 આપણે આત્મામાં રહી શકશું તો
 બધી જ શક્તિઓ આપણને આધીન થશે.</textarea>
                     </div>
-
-                    <div class="form-group">
-                        <label>નીચેનું નામ / પટ્ટી</label>
-                        <input type="text" id="authorInput" class="form-control" value="- શ્રીમદ્ જેશિંગબાપા" oninput="drawCard()">
+                    <div class="ctrl-row-3">
+                        <div class="form-group">
+                            <label>અક્ષર સાઈઝ</label>
+                            <input type="range" id="fontSizeInput" min="32" max="66" value="46" style="width:100%;" oninput="drawCard()">
+                        </div>
+                        <div class="form-group">
+                            <label>લખાણ કલર</label>
+                            <input type="color" id="textColor" class="color-input" value="#4a1f0f" oninput="drawCard()">
+                        </div>
+                        <label class="check-wrap">
+                            <input type="checkbox" id="textBold" checked onchange="drawCard()"> Bold લખાણ
+                        </label>
                     </div>
 
-                    <div class="form-group">
-                        <label>અક્ષરની સાઈઝ (Font Size)</label>
-                        <input type="range" id="fontSizeInput" min="34" max="62" value="46" style="width:100%;" oninput="drawCard()">
+                    <div class="section-sub">૪. નીચેનું નામ & બેકગ્રાઉન્ડ કલર</div>
+                    <div class="ctrl-row">
+                        <div class="form-group">
+                            <label>નીચેનું નામ / પટ્ટી</label>
+                            <input type="text" id="authorInput" class="form-control" value="- શ્રીમદ્ જેશિંગબાપા" oninput="drawCard()">
+                        </div>
+                        <div class="form-group">
+                            <label>રેડી બેકગ્રાઉન્ડ થીમ</label>
+                            <select id="bgTheme" class="form-control" onchange="applyTheme()">
+                                <option value="cream">ક્રીમ ગોલ્ડ (Default)</option>
+                                <option value="saffron">કેસરી ભક્તિ</option>
+                                <option value="maroon">રોયલ મરૂન (ડાર્ક)</option>
+                                <option value="navy">રોયલ નેવી બ્લુ (ડાર્ક)</option>
+                                <option value="white">સાફ સફેદ</option>
+                            </select>
+                        </div>
                     </div>
-
-                    <div class="form-group">
-                        <label>ફોટો બદલવો હોય તો (ઓપ્શનલ)</label>
-                        <input type="file" id="bapaPhotoInput" class="form-control" accept="image/*" onchange="loadCustomPhoto(event)">
+                    <div class="ctrl-row-3">
+                        <div class="form-group">
+                            <label>BG ઉપરનો કલર</label>
+                            <input type="color" id="bgTopColor" class="color-input" value="#fffdf5" oninput="drawCard()">
+                        </div>
+                        <div class="form-group">
+                            <label>BG નીચેનો કલર</label>
+                            <input type="color" id="bgBottomColor" class="color-input" value="#f4e0b8" oninput="drawCard()">
+                        </div>
+                        <div class="form-group">
+                            <label>બોર્ડર & પટ્ટી કલર</label>
+                            <input type="color" id="accentColor" class="color-input" value="#c59b27" oninput="drawCard()">
+                        </div>
                     </div>
 
                     <div class="action-row">
@@ -113,7 +228,7 @@
                 </div>
             </div>
 
-            <!-- Saved Quotes Section -->
+            <!-- Saved Quotes -->
             <div style="margin-top:3rem;">
                 <h3 style="text-align:center; color:var(--primary); margin-bottom:1.2rem;">📌 બનાવેલા સુવિચાર કાર્ડ્સ</h3>
                 <div class="gallery-grid" id="savedQuotesGrid"></div>
@@ -130,7 +245,6 @@
         bapaImg.src = '../assets/images/main/jeshingbapa_main.jpg';
         bapaImg.onload = () => drawCard();
         bapaImg.onerror = () => {
-            // Fallback to gallery photo if main image path differs
             if (!bapaImg.dataset.fallback) {
                 bapaImg.dataset.fallback = '1';
                 bapaImg.src = '../assets/images/gallery/jeshingbapa_1.jpeg';
@@ -146,124 +260,169 @@
             reader.readAsDataURL(file);
         }
 
+        function applyTheme() {
+            const theme = document.getElementById('bgTheme').value;
+            const themes = {
+                cream:   { top: '#fffdf5', bot: '#f4e0b8', h: '#b45309', t: '#4a1f0f', a: '#c59b27' },
+                saffron: { top: '#fff7ed', bot: '#fed7aa', h: '#9a3412', t: '#431407', a: '#ea580c' },
+                maroon:  { top: '#581212', bot: '#2e0808', h: '#fde68a', t: '#ffffff', a: '#d4a24c' },
+                navy:    { top: '#1e3a5f', bot: '#0f172a', h: '#fde68a', t: '#f8fafc', a: '#f59e0b' },
+                white:   { top: '#ffffff', bot: '#f1f5f9', h: '#0f2942', t: '#0f172a', a: '#d97706' }
+            };
+            const c = themes[theme];
+            document.getElementById('bgTopColor').value = c.top;
+            document.getElementById('bgBottomColor').value = c.bot;
+            document.getElementById('headingColor').value = c.h;
+            document.getElementById('textColor').value = c.t;
+            document.getElementById('accentColor').value = c.a;
+            drawCard();
+        }
+
         function drawCard() {
             const W = 1080, H = 1350;
+            const bgTop = document.getElementById('bgTopColor').value;
+            const bgBot = document.getElementById('bgBottomColor').value;
+            const accent = document.getElementById('accentColor').value;
 
-            // 1. Soft Cream & Gold Radial Background
-            const bg = ctx.createRadialGradient(W/2, 470, 80, W/2, 650, 900);
-            bg.addColorStop(0, '#fffdf5');
-            bg.addColorStop(0.55, '#fdf3dc');
-            bg.addColorStop(1, '#f4e0b8');
+            // 1. Dynamic Gradient Background
+            const bg = ctx.createLinearGradient(0, 0, 0, H);
+            bg.addColorStop(0, bgTop);
+            bg.addColorStop(1, bgBot);
             ctx.fillStyle = bg;
             ctx.fillRect(0, 0, W, H);
 
-            // Subtle Decorative Gold Frame
-            ctx.strokeStyle = '#d4a24c';
-            ctx.lineWidth = 6;
+            // Outer Frame
+            ctx.strokeStyle = accent;
+            ctx.lineWidth = 8;
             ctx.strokeRect(24, 24, W - 48, H - 48);
-            ctx.strokeStyle = 'rgba(212, 162, 76, 0.45)';
+            ctx.strokeStyle = accent + '80';
             ctx.lineWidth = 2;
-            ctx.strokeRect(38, 38, W - 76, H - 76);
+            ctx.strokeRect(40, 40, W - 80, H - 80);
 
-            // 2. Top Mantra Header
+            // 2. Dynamic Top Heading
+            const symbol = document.getElementById('topSymbol').value.trim();
+            const heading = document.getElementById('topHeading').value.trim();
+            const hSize = parseInt(document.getElementById('headingSize').value, 10) || 62;
+            const hColor = document.getElementById('headingColor').value;
+            const hBold = document.getElementById('headingBold').checked ? '800' : '500';
+
             ctx.textAlign = 'center';
-            ctx.fillStyle = '#8b3a12';
-            ctx.font = 'bold 58px "Noto Serif Devanagari", serif';
-            ctx.fillText('ॐ', W/2, 115);
+            ctx.fillStyle = hColor;
+            if (symbol) {
+                ctx.font = `${hBold} ${Math.max(40, hSize - 6)}px "Noto Serif Devanagari", serif`;
+                ctx.fillText(symbol, W/2, 112);
+            }
+            if (heading) {
+                ctx.font = `${hBold} ${hSize}px "Noto Serif Devanagari", serif`;
+                ctx.fillText(heading, W/2, symbol ? 192 : 145);
+            }
 
-            ctx.fillStyle = '#b45309';
-            ctx.font = 'bold 64px "Noto Serif Devanagari", serif';
-            ctx.fillText('🙏 राम राम प्रभु 🙏', W/2, 195);
+            // 3. Photo (Circle / Square / Rounded + Dynamic Size)
+            const shape = document.getElementById('photoShape').value;
+            const r = parseInt(document.getElementById('photoSize').value, 10) || 220;
+            const cx = W/2, cy = 495;
+            const size = r * 2;
+            const x = cx - r, y = cy - r;
 
-            // 3. Golden Halo & Circular Photo Frame
-            const cx = W/2, cy = 505, r = 225;
-            const halo = ctx.createRadialGradient(cx, cy, r - 20, cx, cy, r + 95);
-            halo.addColorStop(0, 'rgba(245, 198, 92, 0.75)');
-            halo.addColorStop(1, 'rgba(245, 198, 92, 0)');
+            // Soft Glow Behind Photo
+            const halo = ctx.createRadialGradient(cx, cy, r - 20, cx, cy, r + 75);
+            halo.addColorStop(0, accent + '99');
+            halo.addColorStop(1, accent + '00');
             ctx.fillStyle = halo;
             ctx.beginPath();
-            ctx.arc(cx, cy, r + 95, 0, Math.PI * 2);
+            ctx.arc(cx, cy, r + 75, 0, Math.PI * 2);
             ctx.fill();
 
-            // Ornate Outer Rings
-            ctx.beginPath();
-            ctx.arc(cx, cy, r + 26, 0, Math.PI * 2);
-            ctx.strokeStyle = '#c59b27';
-            ctx.lineWidth = 8;
-            ctx.stroke();
-
-            ctx.beginPath();
-            ctx.arc(cx, cy, r + 10, 0, Math.PI * 2);
-            ctx.fillStyle = '#fff';
-            ctx.fill();
-
-            // Clip Circular Image
+            // Border Path
             ctx.save();
-            ctx.beginPath();
-            ctx.arc(cx, cy, r, 0, Math.PI * 2);
+            definePhotoPath(ctx, shape, x - 10, y - 10, size + 20, r + 10);
+            ctx.fillStyle = '#ffffff';
+            ctx.fill();
+            ctx.lineWidth = 10;
+            ctx.strokeStyle = accent;
+            ctx.stroke();
+            ctx.restore();
+
+            // Clip & Draw Image
+            ctx.save();
+            definePhotoPath(ctx, shape, x, y, size, r);
             ctx.clip();
             if (bapaImg.complete && bapaImg.naturalWidth > 0) {
-                const scale = Math.max((r*2) / bapaImg.naturalWidth, (r*2) / bapaImg.naturalHeight);
+                const scale = Math.max(size / bapaImg.naturalWidth, size / bapaImg.naturalHeight);
                 const dw = bapaImg.naturalWidth * scale;
                 const dh = bapaImg.naturalHeight * scale;
                 ctx.drawImage(bapaImg, cx - dw/2, cy - dh/2, dw, dh);
             } else {
                 ctx.fillStyle = '#fef3c7';
-                ctx.fillRect(cx - r, cy - r, r*2, r*2);
+                ctx.fillRect(x, y, size, size);
             }
             ctx.restore();
 
             // 4. Gujarati Quote Text
             const text = document.getElementById('quoteInput').value.trim();
             const fontSize = parseInt(document.getElementById('fontSizeInput').value, 10) || 46;
-            const lines = wrapTextLines(text, W - 180, fontSize);
+            const tColor = document.getElementById('textColor').value;
+            const tBold = document.getElementById('textBold').checked ? '800' : '500';
+            const lines = wrapTextLines(text, W - 180, fontSize, tBold);
             const lineHeight = fontSize * 1.55;
-            const startY = 860;
+            const startY = Math.max(cy + r + 95, 830);
 
-            ctx.fillStyle = '#4a1f0f';
-            ctx.font = `700 ${fontSize}px "Noto Sans Gujarati", sans-serif`;
+            ctx.fillStyle = tColor;
+            ctx.font = `${tBold} ${fontSize}px "Noto Sans Gujarati", sans-serif`;
             lines.forEach((line, idx) => {
                 ctx.fillText(line, W/2, startY + idx * lineHeight);
             });
 
             // Quote Marks
-            ctx.fillStyle = '#c59b27';
+            ctx.fillStyle = accent;
             ctx.font = 'bold 90px Georgia, serif';
-            ctx.fillText('“', 110, startY - 10);
-            ctx.fillText('”', W - 110, startY + (lines.length - 1) * lineHeight + 25);
+            ctx.fillText('“', 105, startY - 12);
+            ctx.fillText('”', W - 105, startY + (lines.length - 1) * lineHeight + 24);
 
             // 5. Divider Line
             const divY = Math.max(startY + lines.length * lineHeight + 25, 1110);
-            ctx.strokeStyle = '#c59b27';
+            ctx.strokeStyle = accent;
             ctx.lineWidth = 3;
             ctx.beginPath();
             ctx.moveTo(W/2 - 190, divY);
             ctx.lineTo(W/2 + 190, divY);
             ctx.stroke();
 
-            // 6. Author Maroon Pill Badge
+            // 6. Author Badge
             const author = document.getElementById('authorInput').value.trim() || '- શ્રીમદ્ જેશિંગબાપા';
-            const pillW = 480, pillH = 74;
-            const px = W/2 - pillW/2, py = divY + 32;
+            const pillW = 500, pillH = 74;
+            const px = W/2 - pillW/2, py = divY + 30;
             ctx.fillStyle = '#6b1212';
             roundRect(ctx, px, py, pillW, pillH, 37);
             ctx.fill();
             ctx.lineWidth = 4;
-            ctx.strokeStyle = '#d4a24c';
+            ctx.strokeStyle = accent;
             ctx.stroke();
 
-            ctx.fillStyle = '#fff';
+            ctx.fillStyle = '#ffffff';
             ctx.font = 'bold 38px "Noto Sans Gujarati", sans-serif';
             ctx.fillText(author, W/2, py + 49);
 
-            // 7. Bottom Footer Text
-            ctx.fillStyle = '#8b5e34';
+            // 7. Footer
+            ctx.fillStyle = hColor;
             ctx.font = 'bold 28px "Noto Sans Gujarati", sans-serif';
-            ctx.fillText('🪔  jeshingbapa.github.io  •  ગાંઠીયોલ (ઈડર)  🪔', W/2, H - 62);
+            ctx.fillText('🪔  jeshingbapa.github.io  •  ગાંઠીયોલ (ઈડર)  🪔', W/2, H - 60);
         }
 
-        function wrapTextLines(rawText, maxWidth, fontSize) {
-            ctx.font = `700 ${fontSize}px "Noto Sans Gujarati", sans-serif`;
+        function definePhotoPath(ctx, shape, x, y, size, r) {
+            ctx.beginPath();
+            if (shape === 'circle') {
+                ctx.arc(x + size/2, y + size/2, size/2, 0, Math.PI * 2);
+            } else if (shape === 'rounded') {
+                roundRect(ctx, x, y, size, size, 32);
+            } else {
+                ctx.rect(x, y, size, size);
+            }
+            ctx.closePath();
+        }
+
+        function wrapTextLines(rawText, maxWidth, fontSize, weight) {
+            ctx.font = `${weight} ${fontSize}px "Noto Sans Gujarati", sans-serif`;
             const paragraphs = rawText.split('\n');
             const result = [];
             paragraphs.forEach(p => {
@@ -339,7 +498,6 @@
             `).join('');
         }
 
-        // Initial draw once fonts load
         document.fonts.ready.then(() => { drawCard(); renderSaved(); });
     </script>
 </body>
