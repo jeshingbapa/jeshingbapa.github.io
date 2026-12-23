@@ -31,16 +31,8 @@
             border-radius: 10px;
             box-shadow: 0 8px 24px rgba(0,0,0,0.12);
         }
-        .ctrl-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-        }
-        .ctrl-row-3 {
-            display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
-            gap: 10px;
-        }
+        .ctrl-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .ctrl-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
         .section-sub {
             font-size: 0.92rem;
             font-weight: 800;
@@ -63,17 +55,12 @@
             align-items: center;
             gap: 8px;
             font-weight: 700;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             color: var(--text-dark);
             cursor: pointer;
-            padding-top: 26px;
+            padding-top: 24px;
         }
-        .action-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 1.3rem;
-        }
+        .action-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 1.3rem; }
         @media (max-width: 850px) {
             .maker-grid { grid-template-columns: 1fr; }
             .canvas-wrap { position: static; }
@@ -108,7 +95,7 @@
 
     <div class="page-banner">
         <h1>✨ HD સુવિચાર કાર્ડ મેકર (Pro)</h1>
-        <p>ફોટો ગોળ/ચોરસ, સાઈઝ, હેડિંગ, કલર, બોલ્ડ અને બેકગ્રાઉન્ડ — બધું જ ડાયનેમિક!</p>
+        <p>વિવિધ આકારો (મંદિર કમાન, હાર્ટ, ષટ્કોણ, લંબગોળ, ગોળ, ચોરસ), કલર, બોલ્ડ અને બેકગ્રાઉન્ડ</p>
     </div>
 
     <section>
@@ -141,7 +128,7 @@
                         </label>
                     </div>
 
-                    <div class="section-sub">૨. ફોટો સેટિંગ (ગોળ / ચોરસ & સાઈઝ)</div>
+                    <div class="section-sub">૨. ફોટો સેટિંગ (નવા આકારો & પોઝિશન)</div>
                     <div class="ctrl-row">
                         <div class="form-group">
                             <label>ફોટાનો આકાર (Shape)</label>
@@ -149,11 +136,25 @@
                                 <option value="circle">ગોળ (Circle)</option>
                                 <option value="square">ચોરસ (Square)</option>
                                 <option value="rounded">ગોળ ખૂણાવાળો ચોરસ</option>
+                                <option value="arch">મંદિર કમાન (Temple Arch)</option>
+                                <option value="oval">લંબગોળ / પોટ્રેટ (Oval)</option>
+                                <option value="hexagon">ષટ્કોણ (Hexagon)</option>
+                                <option value="diamond">હીરો (Diamond)</option>
                             </select>
                         </div>
                         <div class="form-group">
                             <label>ફોટાની સાઈઝ (નાનો / મોટો)</label>
-                            <input type="range" id="photoSize" min="150" max="275" value="220" style="width:100%;" oninput="drawCard()">
+                            <input type="range" id="photoSize" min="150" max="270" value="220" style="width:100%;" oninput="drawCard()">
+                        </div>
+                    </div>
+                    <div class="ctrl-row">
+                        <div class="form-group">
+                            <label>ફોટો ડાબે-જમણે (X Shift)</label>
+                            <input type="range" id="photoOffsetX" min="-150" max="150" value="0" style="width:100%;" oninput="drawCard()">
+                        </div>
+                        <div class="form-group">
+                            <label>ફોટો ઉપર-નીચે (Y Shift)</label>
+                            <input type="range" id="photoOffsetY" min="-150" max="150" value="0" style="width:100%;" oninput="drawCard()">
                         </div>
                     </div>
                     <div class="form-group">
@@ -181,7 +182,7 @@
                         </label>
                     </div>
 
-                    <div class="section-sub">૪. નીચેનું નામ & બેકગ્રાઉન્ડ કલર</div>
+                    <div class="section-sub">૪. નીચેનું નામ, બોર્ડર & બેકગ્રાઉન્ડ</div>
                     <div class="ctrl-row">
                         <div class="form-group">
                             <label>નીચેનું નામ / પટ્ટી</label>
@@ -211,6 +212,19 @@
                             <label>બોર્ડર & પટ્ટી કલર</label>
                             <input type="color" id="accentColor" class="color-input" value="#c59b27" oninput="drawCard()">
                         </div>
+                    </div>
+                    <div class="ctrl-row">
+                        <div class="form-group">
+                            <label>કાર્ડ બોર્ડર સ્ટાઇલ</label>
+                            <select id="borderStyle" class="form-control" onchange="drawCard()">
+                                <option value="double">ડબલ ગોલ્ડન લાઇન</option>
+                                <option value="solid">સિંગલ સોલિડ લાઇન</option>
+                                <option value="dashed">ડૅશ્ડ (ટપકાંવાળી) લાઇન</option>
+                            </select>
+                        </div>
+                        <label class="check-wrap">
+                            <input type="checkbox" id="showDate" onchange="drawCard()"> નીચે આજની તારીખ બતાવો
+                        </label>
                     </div>
 
                     <div class="action-row">
@@ -283,6 +297,7 @@
             const bgTop = document.getElementById('bgTopColor').value;
             const bgBot = document.getElementById('bgBottomColor').value;
             const accent = document.getElementById('accentColor').value;
+            const bStyle = document.getElementById('borderStyle').value;
 
             // 1. Dynamic Gradient Background
             const bg = ctx.createLinearGradient(0, 0, 0, H);
@@ -291,13 +306,19 @@
             ctx.fillStyle = bg;
             ctx.fillRect(0, 0, W, H);
 
-            // Outer Frame
+            // Outer Border Styles
+            ctx.save();
             ctx.strokeStyle = accent;
             ctx.lineWidth = 8;
+            if (bStyle === 'dashed') ctx.setLineDash([22, 12]);
             ctx.strokeRect(24, 24, W - 48, H - 48);
-            ctx.strokeStyle = accent + '80';
-            ctx.lineWidth = 2;
-            ctx.strokeRect(40, 40, W - 80, H - 80);
+            ctx.setLineDash([]);
+            if (bStyle === 'double') {
+                ctx.strokeStyle = accent + '80';
+                ctx.lineWidth = 2;
+                ctx.strokeRect(40, 40, W - 80, H - 80);
+            }
+            ctx.restore();
 
             // 2. Dynamic Top Heading
             const symbol = document.getElementById('topSymbol').value.trim();
@@ -317,12 +338,13 @@
                 ctx.fillText(heading, W/2, symbol ? 192 : 145);
             }
 
-            // 3. Photo (Circle / Square / Rounded + Dynamic Size)
+            // 3. Photo (Multiple Shapes + Size + X/Y Shift)
             const shape = document.getElementById('photoShape').value;
             const r = parseInt(document.getElementById('photoSize').value, 10) || 220;
+            const offX = parseInt(document.getElementById('photoOffsetX').value, 10) || 0;
+            const offY = parseInt(document.getElementById('photoOffsetY').value, 10) || 0;
             const cx = W/2, cy = 495;
             const size = r * 2;
-            const x = cx - r, y = cy - r;
 
             // Soft Glow Behind Photo
             const halo = ctx.createRadialGradient(cx, cy, r - 20, cx, cy, r + 75);
@@ -333,9 +355,9 @@
             ctx.arc(cx, cy, r + 75, 0, Math.PI * 2);
             ctx.fill();
 
-            // Border Path
+            // White Border + Accent Stroke
             ctx.save();
-            definePhotoPath(ctx, shape, x - 10, y - 10, size + 20, r + 10);
+            definePhotoPath(ctx, shape, cx, cy, r + 10);
             ctx.fillStyle = '#ffffff';
             ctx.fill();
             ctx.lineWidth = 10;
@@ -345,16 +367,16 @@
 
             // Clip & Draw Image
             ctx.save();
-            definePhotoPath(ctx, shape, x, y, size, r);
+            definePhotoPath(ctx, shape, cx, cy, r);
             ctx.clip();
             if (bapaImg.complete && bapaImg.naturalWidth > 0) {
                 const scale = Math.max(size / bapaImg.naturalWidth, size / bapaImg.naturalHeight);
                 const dw = bapaImg.naturalWidth * scale;
                 const dh = bapaImg.naturalHeight * scale;
-                ctx.drawImage(bapaImg, cx - dw/2, cy - dh/2, dw, dh);
+                ctx.drawImage(bapaImg, cx - dw/2 + offX, cy - dh/2 + offY, dw, dh);
             } else {
                 ctx.fillStyle = '#fef3c7';
-                ctx.fillRect(x, y, size, size);
+                ctx.fillRect(cx - r, cy - r, size, size);
             }
             ctx.restore();
 
@@ -403,22 +425,51 @@
             ctx.font = 'bold 38px "Noto Sans Gujarati", sans-serif';
             ctx.fillText(author, W/2, py + 49);
 
-            // 7. Footer
+            // 7. Footer (+ Optional Today's Date)
+            const showDate = document.getElementById('showDate').checked;
+            const dateStr = new Date().toLocaleDateString('gu-IN');
+            const footerText = showDate
+                ? `🪔 jeshingbapa.github.io • ${dateStr} 🪔`
+                : '🪔 jeshingbapa.github.io • ગાંઠીયોલ (ઈડર) 🪔';
             ctx.fillStyle = hColor;
-            ctx.font = 'bold 28px "Noto Sans Gujarati", sans-serif';
-            ctx.fillText('🪔  jeshingbapa.github.io  •  ગાંઠીયોલ (ઈડર)  🪔', W/2, H - 60);
+            ctx.font = 'bold 26px "Noto Sans Gujarati", sans-serif';
+            ctx.fillText(footerText, W/2, H - 58);
         }
 
-        function definePhotoPath(ctx, shape, x, y, size, r) {
+        function definePhotoPath(ctx, shape, cx, cy, r) {
+            const x = cx - r, y = cy - r, size = r * 2;
             ctx.beginPath();
             if (shape === 'circle') {
-                ctx.arc(x + size/2, y + size/2, size/2, 0, Math.PI * 2);
+                ctx.arc(cx, cy, r, 0, Math.PI * 2);
             } else if (shape === 'rounded') {
-                roundRect(ctx, x, y, size, size, 32);
+                roundRect(ctx, x, y, size, size, 34);
+            } else if (shape === 'oval') {
+                ctx.ellipse(cx, cy, r * 0.85, r, 0, 0, Math.PI * 2);
+            } else if (shape === 'arch') {
+                // Temple Arch (મંદિર કમાન)
+                ctx.moveTo(x, y + size);
+                ctx.lineTo(x, y + r * 0.9);
+                ctx.arc(cx, y + r * 0.9, r, Math.PI, 0, false);
+                ctx.lineTo(x + size, y + size);
+                ctx.closePath();
+            } else if (shape === 'hexagon') {
+                for (let i = 0; i < 6; i++) {
+                    const angle = (Math.PI / 3) * i - Math.PI / 6;
+                    const px = cx + r * Math.cos(angle);
+                    const py = cy + r * Math.sin(angle);
+                    if (i === 0) ctx.moveTo(px, py);
+                    else ctx.lineTo(px, py);
+                }
+                ctx.closePath();
+            } else if (shape === 'diamond') {
+                ctx.moveTo(cx, cy - r);
+                ctx.lineTo(cx + r, cy);
+                ctx.lineTo(cx, cy + r);
+                ctx.lineTo(cx - r, cy);
+                ctx.closePath();
             } else {
                 ctx.rect(x, y, size, size);
             }
-            ctx.closePath();
         }
 
         function wrapTextLines(rawText, maxWidth, fontSize, weight) {
