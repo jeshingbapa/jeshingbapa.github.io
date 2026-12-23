@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>સુવિચાર કાર્ડ મેકર (HD) | શ્રીમદ્ જેશીંગબાપા</title>
+    <title>ડાયનેમિક પોસ્ટર અને સુવિચાર મેકર (HD) | શ્રીમદ્ જેશીંગબાપા & રામજીબાપા</title>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;600;700;800&family=Noto+Serif+Devanagari:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="../assets/css/style.css">
     <style>
         .maker-grid {
             display: grid;
-            grid-template-columns: 1.05fr 0.95fr;
+            grid-template-columns: 1.08fr 0.92fr;
             gap: 2rem;
             align-items: start;
         }
@@ -22,15 +22,24 @@
             box-shadow: var(--shadow-sm);
             text-align: center;
             position: sticky;
-            top: 90px;
+            top: 85px;
         }
         #quoteCanvas {
             width: 100%;
             max-width: 440px;
             height: auto;
             border-radius: 10px;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+            box-shadow: 0 10px 28px rgba(0,0,0,0.14);
         }
+        .saint-switcher {
+            background: linear-gradient(135deg, #0f2942, #1e4268);
+            color: #fff;
+            padding: 1rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            border: 2px solid var(--accent);
+        }
+        .saint-switcher label { color: #fde68a !important; font-size: 0.95rem; }
         .ctrl-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
         .ctrl-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
         .section-sub {
@@ -61,7 +70,7 @@
             padding-top: 24px;
         }
         .action-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 1.3rem; }
-        @media (max-width: 850px) {
+        @media (max-width: 860px) {
             .maker-grid { grid-template-columns: 1fr; }
             .canvas-wrap { position: static; }
             .ctrl-row, .ctrl-row-3 { grid-template-columns: 1fr; }
@@ -87,26 +96,41 @@
                 <li><a href="events.html">મેળાવડો</a></li>
                 <li><a href="santvani.html">સંતવાણી</a></li>
                 <li><a href="gallery.html">HD ગેલેરી</a></li>
-                <li><a href="quote-maker.html" class="active">સુવિચાર મેકર</a></li>
+                <li><a href="quote-maker.html" class="active">પોસ્ટર મેકર</a></li>
                 <li><a href="contact.html">સંપર્ક</a></li>
             </ul>
         </div>
     </header>
 
     <div class="page-banner">
-        <h1>✨ HD સુવિચાર કાર્ડ મેકર (Pro)</h1>
-        <p>વિવિધ આકારો (મંદિર કમાન, હાર્ટ, ષટ્કોણ, લંબગોળ, ગોળ, ચોરસ), કલર, બોલ્ડ અને બેકગ્રાઉન્ડ</p>
+        <h1>✨ ડાયનેમિક HD પોસ્ટર & સુવિચાર મેકર</h1>
+        <p>શ્રીમદ્ જેશીંગબાપા (ગાંઠીયોલ) & શ્રીમદ્ રામજીબાપા (ઢોલવાણી) — રોજના રોજ નવા HD પોસ્ટર બનાવો</p>
     </div>
 
     <section>
         <div class="container">
             <div class="maker-grid">
-                <!-- Controls -->
+                <!-- Controls Panel -->
                 <div class="form-box">
+                    <!-- Saint Preset Dropdown -->
+                    <div class="saint-switcher">
+                        <div class="form-group" style="margin-bottom:0.6rem;">
+                            <label><i class="fas fa-om"></i> સંત પસંદ કરો (Auto Default Values)</label>
+                            <select id="saintPreset" class="form-control" onchange="switchSaint()">
+                                <option value="jeshingbapa">શ્રીમદ્ જેશીંગબાપા (ગાંઠીયોલ)</option>
+                                <option value="ramjibapa">શ્રીમદ્ રામજીબાપા (ઢોલવાણી)</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label><i class="fas fa-quote-left"></i> રેડી સ્લોગન / સુવિચાર પસંદ કરો</label>
+                            <select id="sloganPreset" class="form-control" onchange="applySloganPreset()"></select>
+                        </div>
+                    </div>
+
                     <div class="section-sub">૧. ઉપરનું હેડિંગ (Heading)</div>
                     <div class="ctrl-row">
                         <div class="form-group">
-                            <label>ઉપરનું ચિહ્ન (જેમ કે ॐ)</label>
+                            <label>ઉપરનું ચિહ્ન</label>
                             <input type="text" id="topSymbol" class="form-control" value="ॐ" oninput="drawCard()">
                         </div>
                         <div class="form-group">
@@ -128,45 +152,43 @@
                         </label>
                     </div>
 
-                    <div class="section-sub">૨. ફોટો સેટિંગ (નવા આકારો & પોઝિશન)</div>
+                    <div class="section-sub">૨. મુખ્ય ફોટો (આકાર, સાઈઝ & પોઝિશન)</div>
                     <div class="ctrl-row">
                         <div class="form-group">
                             <label>ફોટાનો આકાર (Shape)</label>
                             <select id="photoShape" class="form-control" onchange="drawCard()">
                                 <option value="circle">ગોળ (Circle)</option>
-                                <option value="square">ચોરસ (Square)</option>
-                                <option value="rounded">ગોળ ખૂણાવાળો ચોરસ</option>
                                 <option value="arch">મંદિર કમાન (Temple Arch)</option>
+                                <option value="rounded">ગોળ ખૂણાવાળો ચોરસ</option>
                                 <option value="oval">લંબગોળ / પોટ્રેટ (Oval)</option>
+                                <option value="square">ચોરસ (Square)</option>
                                 <option value="hexagon">ષટ્કોણ (Hexagon)</option>
                                 <option value="diamond">હીરો (Diamond)</option>
                             </select>
                         </div>
                         <div class="form-group">
-                            <label>ફોટાની સાઈઝ (નાનો / મોટો)</label>
+                            <label>ફોટાની સાઈઝ</label>
                             <input type="range" id="photoSize" min="150" max="270" value="220" style="width:100%;" oninput="drawCard()">
                         </div>
                     </div>
                     <div class="ctrl-row">
                         <div class="form-group">
-                            <label>ફોટો ડાબે-જમણે (X Shift)</label>
+                            <label>ફોટો ડાબે-જમણે (X)</label>
                             <input type="range" id="photoOffsetX" min="-150" max="150" value="0" style="width:100%;" oninput="drawCard()">
                         </div>
                         <div class="form-group">
-                            <label>ફોટો ઉપર-નીચે (Y Shift)</label>
+                            <label>ફોટો ઉપર-નીચે (Y)</label>
                             <input type="range" id="photoOffsetY" min="-150" max="150" value="0" style="width:100%;" oninput="drawCard()">
                         </div>
                     </div>
                     <div class="form-group">
-                        <label>ફોટો બદલો (ઓપ્શનલ)</label>
+                        <label>બાપાનો બીજો ફોટો અપલોડ કરો (ઓપ્શનલ)</label>
                         <input type="file" id="bapaPhotoInput" class="form-control" accept="image/*" onchange="loadCustomPhoto(event)">
                     </div>
 
-                    <div class="section-sub">૩. મુખ્ય સુવિચાર (Text)</div>
+                    <div class="section-sub">૩. મુખ્ય સુવિચાર / સ્લોગન (Text)</div>
                     <div class="form-group">
-                        <textarea id="quoteInput" class="form-control" rows="4" oninput="drawCard()">આપણો આત્મા જાગૃત થશે,
-આપણે આત્મામાં રહી શકશું તો
-બધી જ શક્તિઓ આપણને આધીન થશે.</textarea>
+                        <textarea id="quoteInput" class="form-control" rows="4" oninput="drawCard()"></textarea>
                     </div>
                     <div class="ctrl-row-3">
                         <div class="form-group">
@@ -182,12 +204,8 @@
                         </label>
                     </div>
 
-                    <div class="section-sub">૪. નીચેનું નામ, બોર્ડર & બેકગ્રાઉન્ડ</div>
+                    <div class="section-sub">૪. બેકગ્રાઉન્ડ ફોટો / થીમ & બોર્ડર</div>
                     <div class="ctrl-row">
-                        <div class="form-group">
-                            <label>નીચેનું નામ / પટ્ટી</label>
-                            <input type="text" id="authorInput" class="form-control" value="- શ્રીમદ્ જેશિંગબાપા" oninput="drawCard()">
-                        </div>
                         <div class="form-group">
                             <label>રેડી બેકગ્રાઉન્ડ થીમ</label>
                             <select id="bgTheme" class="form-control" onchange="applyTheme()">
@@ -195,10 +213,34 @@
                                 <option value="saffron">કેસરી ભક્તિ</option>
                                 <option value="maroon">રોયલ મરૂન (ડાર્ક)</option>
                                 <option value="navy">રોયલ નેવી બ્લુ (ડાર્ક)</option>
+                                <option value="emerald">શાંત લીલો (ડાર્ક)</option>
                                 <option value="white">સાફ સફેદ</option>
                             </select>
                         </div>
+                        <div class="form-group">
+                            <label>બોર્ડર સ્ટાઇલ</label>
+                            <select id="borderStyle" class="form-control" onchange="drawCard()">
+                                <option value="double">ડબલ ગોલ્ડન લાઇન</option>
+                                <option value="solid">સિંગલ સોલિડ લાઇન</option>
+                                <option value="dashed">ડૅશ્ડ (ટપકાંવાળી)</option>
+                                <option value="royal">રોયલ કોર્નર બોર્ડર</option>
+                            </select>
+                        </div>
                     </div>
+                    <div class="ctrl-row">
+                        <div class="form-group">
+                            <label>આખા બેકગ્રાઉન્ડમાં ફોટો મૂકો (ઓપ્શનલ)</label>
+                            <input type="file" id="bgImageInput" class="form-control" accept="image/*" onchange="loadBgImage(event)">
+                        </div>
+                        <div class="form-group">
+                            <label>બેકગ્રાઉન્ડ ઓવરલે (અંધારું/ઝાંખું)</label>
+                            <input type="range" id="bgOverlay" min="0" max="85" value="45" style="width:100%;" oninput="drawCard()">
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-outline" style="padding:5px 12px; font-size:0.8rem; margin-bottom:0.8rem; border:1px solid #cbd5e1;" onclick="clearBgImage()">
+                        <i class="fas fa-times"></i> બેકગ્રાઉન્ડ ફોટો હટાવો
+                    </button>
+
                     <div class="ctrl-row-3">
                         <div class="form-group">
                             <label>BG ઉપરનો કલર</label>
@@ -213,24 +255,25 @@
                             <input type="color" id="accentColor" class="color-input" value="#c59b27" oninput="drawCard()">
                         </div>
                     </div>
+
                     <div class="ctrl-row">
                         <div class="form-group">
-                            <label>કાર્ડ બોર્ડર સ્ટાઇલ</label>
-                            <select id="borderStyle" class="form-control" onchange="drawCard()">
-                                <option value="double">ડબલ ગોલ્ડન લાઇન</option>
-                                <option value="solid">સિંગલ સોલિડ લાઇન</option>
-                                <option value="dashed">ડૅશ્ડ (ટપકાંવાળી) લાઇન</option>
-                            </select>
+                            <label>નીચેનું નામ / પટ્ટી</label>
+                            <input type="text" id="authorInput" class="form-control" oninput="drawCard()">
                         </div>
-                        <label class="check-wrap">
-                            <input type="checkbox" id="showDate" onchange="drawCard()"> નીચે આજની તારીખ બતાવો
-                        </label>
+                        <div class="form-group">
+                            <label>ફૂટર વેબસાઇટ લખાણ</label>
+                            <input type="text" id="footerInput" class="form-control" oninput="drawCard()">
+                        </div>
                     </div>
+                    <label class="check-wrap" style="padding-top:0;">
+                        <input type="checkbox" id="showDate" checked onchange="drawCard()"> નીચે આજની તારીખ બતાવો
+                    </label>
 
                     <div class="action-row">
                         <button class="btn btn-primary" onclick="downloadCard()"><i class="fas fa-download"></i> HD Download</button>
-                        <button class="btn btn-teal" onclick="shareCard()"><i class="fas fa-share-nodes"></i> FB / WhatsApp Share</button>
-                        <button class="btn btn-navy" onclick="saveToPortal()"><i class="fas fa-globe"></i> વેબસાઇટ પર મૂકો</button>
+                        <button class="btn btn-teal" onclick="shareCard()"><i class="fab fa-whatsapp"></i> WhatsApp / FB Share</button>
+                        <button class="btn btn-navy" onclick="saveToPortal()"><i class="fas fa-globe"></i> હોમ પેજ પર મૂકો</button>
                     </div>
                     <p id="statusMsg" style="margin-top:10px; font-weight:700; color:#15803d;"></p>
                 </div>
@@ -242,9 +285,9 @@
                 </div>
             </div>
 
-            <!-- Saved Quotes -->
+            <!-- Saved Posters Gallery -->
             <div style="margin-top:3rem;">
-                <h3 style="text-align:center; color:var(--primary); margin-bottom:1.2rem;">📌 બનાવેલા સુવિચાર કાર્ડ્સ</h3>
+                <h3 style="text-align:center; color:var(--primary); margin-bottom:1.2rem;">📌 બનાવેલા HD પોસ્ટર (વેબસાઇટ પર લાઈવ)</h3>
                 <div class="gallery-grid" id="savedQuotesGrid"></div>
             </div>
         </div>
@@ -254,17 +297,80 @@
     <script>
         const canvas = document.getElementById('quoteCanvas');
         const ctx = canvas.getContext('2d');
+
+        // ===== બંને બાપા માટે Default Profiles =====
+        const SAINT_PROFILES = {
+            jeshingbapa: {
+                symbol: 'ॐ',
+                heading: '🙏 राम राम प्रभु 🙏',
+                author: '- શ્રીમદ્ જેશીંગબાપા',
+                footer: 'jeshingbapa.github.io • ગાંઠીયોલ (ઈડર)',
+                photo: '../assets/images/main/jeshingbapa_main.jpg',
+                fallback: '../assets/images/gallery/jeshingbapa_1.jpeg',
+                slogans: [
+                    'આપણો આત્મા જાગૃત થશે,\nઆપણે આત્મામાં રહી શકશું તો\nબધી જ શક્તિઓ આપણને આધીન થશે.',
+                    'મનુષ્યપણાની ગયેલી પળ પાછી મળતી નથી.\nઆત્માને આગળ રાખીને વર્તો.',
+                    'સામો થાય આગ, તો આપણે થઈએ પાણી.\nબંધ સમયે ચેતીએ, ઉદય સમયે શા ઉચાટ!',
+                    'અનુભવ વગર બોલવું તે બધું પાપ છે.\nવર્તમાન સુધારો! આચરણ એ જ ભક્તિ!',
+                    'શોકાતુર રહેવામાં કાંઈ સાર નથી ને\nપ્રસન્ન રહેવામાં પૈસાનોય ખર્ચ નથી.'
+                ]
+            },
+            ramjibapa: {
+                symbol: 'ॐ',
+                heading: '🙏 જય શ્રી રામજીબાપા 🙏',
+                author: '- શ્રીમદ્ રામજીબાપા ધોલવાણી',
+                footer: 'ramjibapadholvani.github.io • ઢોલવાણી',
+                photo: '../assets/images/main/ramjibapa_main.jpg',
+                fallback: '../assets/images/gallery/jeshingbapa_3.jpeg',
+                slogans: [
+                    'ભૂલ કરવી સહેલી છે,\nપણ ભોગવવી મુશ્કેલ છે.\nતમારા માટે કાંટા પાથરે, તેના માટે તમે ફૂલ પાથરજો.',
+                    'સત્ય, પ્રેમ અને કરુણાથી જીવે\nતે જ સાચો ભક્ત અને સાચો માનવી છે.',
+                    'સેવાનો માર્ગ એ જ સાચો ધર્મ છે.\nદરેક જીવમાં પરમાત્માના દર્શન કરો.',
+                    'નમ્રતા, દરેકથી વિનય અને\nનિઃસ્વાર્થ સેવા એ જ જીવનનો સાચો સાર છે.'
+                ]
+            }
+        };
+
         const bapaImg = new Image();
         bapaImg.crossOrigin = 'anonymous';
-        bapaImg.src = '../assets/images/main/jeshingbapa_main.jpg';
-        bapaImg.onload = () => drawCard();
-        bapaImg.onerror = () => {
-            if (!bapaImg.dataset.fallback) {
-                bapaImg.dataset.fallback = '1';
-                bapaImg.src = '../assets/images/gallery/jeshingbapa_1.jpeg';
-            }
+        const bgImg = new Image();
+        bgImg.crossOrigin = 'anonymous';
+        let hasBgImage = false;
+
+        function switchSaint() {
+            const key = document.getElementById('saintPreset').value;
+            const p = SAINT_PROFILES[key];
+
+            document.getElementById('topSymbol').value = p.symbol;
+            document.getElementById('topHeading').value = p.heading;
+            document.getElementById('authorInput').value = p.author;
+            document.getElementById('footerInput').value = p.footer;
+
+            // Populate slogans dropdown
+            const sloganSel = document.getElementById('sloganPreset');
+            sloganSel.innerHTML = p.slogans.map((s, i) => `<option value="${i}">${s.replace(/\n/g, ' ').slice(0, 48)}...</option>`).join('');
+            document.getElementById('quoteInput').value = p.slogans[0];
+
+            // Load saint photo with fallback
+            bapaImg.dataset.fallback = '';
+            bapaImg.onload = () => drawCard();
+            bapaImg.onerror = () => {
+                if (!bapaImg.dataset.fallback) {
+                    bapaImg.dataset.fallback = '1';
+                    bapaImg.src = p.fallback;
+                }
+                drawCard();
+            };
+            bapaImg.src = p.photo;
             drawCard();
-        };
+        }
+
+        function applySloganPreset() {
+            const key = document.getElementById('saintPreset').value;
+            const idx = parseInt(document.getElementById('sloganPreset').value, 10) || 0;
+            document.getElementById('quoteInput').value = SAINT_PROFILES[key].slogans[idx];
+            drawCard();
+        }
 
         function loadCustomPhoto(e) {
             const file = e.target.files[0];
@@ -274,6 +380,23 @@
             reader.readAsDataURL(file);
         }
 
+        function loadBgImage(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = ev => {
+                bgImg.onload = () => { hasBgImage = true; drawCard(); };
+                bgImg.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearBgImage() {
+            hasBgImage = false;
+            document.getElementById('bgImageInput').value = '';
+            drawCard();
+        }
+
         function applyTheme() {
             const theme = document.getElementById('bgTheme').value;
             const themes = {
@@ -281,6 +404,7 @@
                 saffron: { top: '#fff7ed', bot: '#fed7aa', h: '#9a3412', t: '#431407', a: '#ea580c' },
                 maroon:  { top: '#581212', bot: '#2e0808', h: '#fde68a', t: '#ffffff', a: '#d4a24c' },
                 navy:    { top: '#1e3a5f', bot: '#0f172a', h: '#fde68a', t: '#f8fafc', a: '#f59e0b' },
+                emerald: { top: '#065f46', bot: '#022c22', h: '#fde68a', t: '#f0fdf4', a: '#fbbf24' },
                 white:   { top: '#ffffff', bot: '#f1f5f9', h: '#0f2942', t: '#0f172a', a: '#d97706' }
             };
             const c = themes[theme];
@@ -299,28 +423,41 @@
             const accent = document.getElementById('accentColor').value;
             const bStyle = document.getElementById('borderStyle').value;
 
-            // 1. Dynamic Gradient Background
-            const bg = ctx.createLinearGradient(0, 0, 0, H);
-            bg.addColorStop(0, bgTop);
-            bg.addColorStop(1, bgBot);
-            ctx.fillStyle = bg;
-            ctx.fillRect(0, 0, W, H);
+            // 1. Background (Gradient or Full Image + Overlay)
+            if (hasBgImage && bgImg.complete && bgImg.naturalWidth > 0) {
+                const scale = Math.max(W / bgImg.naturalWidth, H / bgImg.naturalHeight);
+                const dw = bgImg.naturalWidth * scale, dh = bgImg.naturalHeight * scale;
+                ctx.drawImage(bgImg, (W - dw)/2, (H - dh)/2, dw, dh);
+                const op = parseInt(document.getElementById('bgOverlay').value, 10) / 100;
+                ctx.fillStyle = `rgba(0, 0, 0, ${op})`;
+                ctx.fillRect(0, 0, W, H);
+            } else {
+                const bg = ctx.createLinearGradient(0, 0, 0, H);
+                bg.addColorStop(0, bgTop);
+                bg.addColorStop(1, bgBot);
+                ctx.fillStyle = bg;
+                ctx.fillRect(0, 0, W, H);
+            }
 
-            // Outer Border Styles
+            // Border Styles
             ctx.save();
             ctx.strokeStyle = accent;
             ctx.lineWidth = 8;
             if (bStyle === 'dashed') ctx.setLineDash([22, 12]);
             ctx.strokeRect(24, 24, W - 48, H - 48);
             ctx.setLineDash([]);
-            if (bStyle === 'double') {
-                ctx.strokeStyle = accent + '80';
+            if (bStyle === 'double' || bStyle === 'royal') {
+                ctx.strokeStyle = accent + 'aa';
                 ctx.lineWidth = 2;
                 ctx.strokeRect(40, 40, W - 80, H - 80);
             }
+            if (bStyle === 'royal') {
+                ctx.fillStyle = accent;
+                [[24,24],[W-54,24],[24,H-54],[W-54,H-54]].forEach(([x,y]) => ctx.fillRect(x, y, 30, 30));
+            }
             ctx.restore();
 
-            // 2. Dynamic Top Heading
+            // 2. Top Heading
             const symbol = document.getElementById('topSymbol').value.trim();
             const heading = document.getElementById('topHeading').value.trim();
             const hSize = parseInt(document.getElementById('headingSize').value, 10) || 62;
@@ -338,41 +475,31 @@
                 ctx.fillText(heading, W/2, symbol ? 192 : 145);
             }
 
-            // 3. Photo (Multiple Shapes + Size + X/Y Shift)
+            // 3. Photo Frame
             const shape = document.getElementById('photoShape').value;
             const r = parseInt(document.getElementById('photoSize').value, 10) || 220;
             const offX = parseInt(document.getElementById('photoOffsetX').value, 10) || 0;
             const offY = parseInt(document.getElementById('photoOffsetY').value, 10) || 0;
-            const cx = W/2, cy = 495;
-            const size = r * 2;
+            const cx = W/2, cy = 495, size = r * 2;
 
-            // Soft Glow Behind Photo
             const halo = ctx.createRadialGradient(cx, cy, r - 20, cx, cy, r + 75);
             halo.addColorStop(0, accent + '99');
             halo.addColorStop(1, accent + '00');
             ctx.fillStyle = halo;
-            ctx.beginPath();
-            ctx.arc(cx, cy, r + 75, 0, Math.PI * 2);
-            ctx.fill();
+            ctx.beginPath(); ctx.arc(cx, cy, r + 75, 0, Math.PI * 2); ctx.fill();
 
-            // White Border + Accent Stroke
             ctx.save();
             definePhotoPath(ctx, shape, cx, cy, r + 10);
-            ctx.fillStyle = '#ffffff';
-            ctx.fill();
-            ctx.lineWidth = 10;
-            ctx.strokeStyle = accent;
-            ctx.stroke();
+            ctx.fillStyle = '#ffffff'; ctx.fill();
+            ctx.lineWidth = 10; ctx.strokeStyle = accent; ctx.stroke();
             ctx.restore();
 
-            // Clip & Draw Image
             ctx.save();
             definePhotoPath(ctx, shape, cx, cy, r);
             ctx.clip();
             if (bapaImg.complete && bapaImg.naturalWidth > 0) {
                 const scale = Math.max(size / bapaImg.naturalWidth, size / bapaImg.naturalHeight);
-                const dw = bapaImg.naturalWidth * scale;
-                const dh = bapaImg.naturalHeight * scale;
+                const dw = bapaImg.naturalWidth * scale, dh = bapaImg.naturalHeight * scale;
                 ctx.drawImage(bapaImg, cx - dw/2 + offX, cy - dh/2 + offY, dw, dh);
             } else {
                 ctx.fillStyle = '#fef3c7';
@@ -380,7 +507,7 @@
             }
             ctx.restore();
 
-            // 4. Gujarati Quote Text
+            // 4. Quote Text
             const text = document.getElementById('quoteInput').value.trim();
             const fontSize = parseInt(document.getElementById('fontSizeInput').value, 10) || 46;
             const tColor = document.getElementById('textColor').value;
@@ -391,143 +518,101 @@
 
             ctx.fillStyle = tColor;
             ctx.font = `${tBold} ${fontSize}px "Noto Sans Gujarati", sans-serif`;
-            lines.forEach((line, idx) => {
-                ctx.fillText(line, W/2, startY + idx * lineHeight);
-            });
+            lines.forEach((line, idx) => ctx.fillText(line, W/2, startY + idx * lineHeight));
 
-            // Quote Marks
             ctx.fillStyle = accent;
             ctx.font = 'bold 90px Georgia, serif';
             ctx.fillText('“', 105, startY - 12);
             ctx.fillText('”', W - 105, startY + (lines.length - 1) * lineHeight + 24);
 
-            // 5. Divider Line
+            // 5. Divider & Author Badge
             const divY = Math.max(startY + lines.length * lineHeight + 25, 1110);
-            ctx.strokeStyle = accent;
-            ctx.lineWidth = 3;
-            ctx.beginPath();
-            ctx.moveTo(W/2 - 190, divY);
-            ctx.lineTo(W/2 + 190, divY);
-            ctx.stroke();
+            ctx.strokeStyle = accent; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.moveTo(W/2 - 190, divY); ctx.lineTo(W/2 + 190, divY); ctx.stroke();
 
-            // 6. Author Badge
-            const author = document.getElementById('authorInput').value.trim() || '- શ્રીમદ્ જેશિંગબાપા';
-            const pillW = 500, pillH = 74;
+            const author = document.getElementById('authorInput').value.trim();
+            const pillW = Math.max(520, author.length * 24 + 90), pillH = 74;
             const px = W/2 - pillW/2, py = divY + 30;
             ctx.fillStyle = '#6b1212';
             roundRect(ctx, px, py, pillW, pillH, 37);
             ctx.fill();
-            ctx.lineWidth = 4;
-            ctx.strokeStyle = accent;
-            ctx.stroke();
+            ctx.lineWidth = 4; ctx.strokeStyle = accent; ctx.stroke();
 
             ctx.fillStyle = '#ffffff';
-            ctx.font = 'bold 38px "Noto Sans Gujarati", sans-serif';
-            ctx.fillText(author, W/2, py + 49);
+            ctx.font = 'bold 36px "Noto Sans Gujarati", sans-serif';
+            ctx.fillText(author, W/2, py + 48);
 
-            // 7. Footer (+ Optional Today's Date)
+            // 6. Footer (+ Date)
             const showDate = document.getElementById('showDate').checked;
             const dateStr = new Date().toLocaleDateString('gu-IN');
-            const footerText = showDate
-                ? `🪔 jeshingbapa.github.io • ${dateStr} 🪔`
-                : '🪔 jeshingbapa.github.io • ગાંઠીયોલ (ઈડર) 🪔';
+            const fBase = document.getElementById('footerInput').value.trim();
             ctx.fillStyle = hColor;
             ctx.font = 'bold 26px "Noto Sans Gujarati", sans-serif';
-            ctx.fillText(footerText, W/2, H - 58);
+            ctx.fillText(showDate ? `🪔 ${fBase} • ${dateStr} 🪔` : `🪔 ${fBase} 🪔`, W/2, H - 58);
         }
 
         function definePhotoPath(ctx, shape, cx, cy, r) {
             const x = cx - r, y = cy - r, size = r * 2;
             ctx.beginPath();
-            if (shape === 'circle') {
-                ctx.arc(cx, cy, r, 0, Math.PI * 2);
-            } else if (shape === 'rounded') {
-                roundRect(ctx, x, y, size, size, 34);
-            } else if (shape === 'oval') {
-                ctx.ellipse(cx, cy, r * 0.85, r, 0, 0, Math.PI * 2);
-            } else if (shape === 'arch') {
-                // Temple Arch (મંદિર કમાન)
-                ctx.moveTo(x, y + size);
-                ctx.lineTo(x, y + r * 0.9);
+            if (shape === 'circle') ctx.arc(cx, cy, r, 0, Math.PI * 2);
+            else if (shape === 'rounded') roundRect(ctx, x, y, size, size, 34);
+            else if (shape === 'oval') ctx.ellipse(cx, cy, r * 0.85, r, 0, 0, Math.PI * 2);
+            else if (shape === 'arch') {
+                ctx.moveTo(x, y + size); ctx.lineTo(x, y + r * 0.9);
                 ctx.arc(cx, y + r * 0.9, r, Math.PI, 0, false);
-                ctx.lineTo(x + size, y + size);
-                ctx.closePath();
+                ctx.lineTo(x + size, y + size); ctx.closePath();
             } else if (shape === 'hexagon') {
                 for (let i = 0; i < 6; i++) {
-                    const angle = (Math.PI / 3) * i - Math.PI / 6;
-                    const px = cx + r * Math.cos(angle);
-                    const py = cy + r * Math.sin(angle);
-                    if (i === 0) ctx.moveTo(px, py);
-                    else ctx.lineTo(px, py);
+                    const a = (Math.PI / 3) * i - Math.PI / 6;
+                    i === 0 ? ctx.moveTo(cx + r * Math.cos(a), cy + r * Math.sin(a)) : ctx.lineTo(cx + r * Math.cos(a), cy + r * Math.sin(a));
                 }
                 ctx.closePath();
             } else if (shape === 'diamond') {
-                ctx.moveTo(cx, cy - r);
-                ctx.lineTo(cx + r, cy);
-                ctx.lineTo(cx, cy + r);
-                ctx.lineTo(cx - r, cy);
-                ctx.closePath();
-            } else {
-                ctx.rect(x, y, size, size);
-            }
+                ctx.moveTo(cx, cy - r); ctx.lineTo(cx + r, cy); ctx.lineTo(cx, cy + r); ctx.lineTo(cx - r, cy); ctx.closePath();
+            } else ctx.rect(x, y, size, size);
         }
 
         function wrapTextLines(rawText, maxWidth, fontSize, weight) {
             ctx.font = `${weight} ${fontSize}px "Noto Sans Gujarati", sans-serif`;
-            const paragraphs = rawText.split('\n');
-            const result = [];
-            paragraphs.forEach(p => {
-                const words = p.trim().split(/\s+/);
+            const res = [];
+            rawText.split('\n').forEach(p => {
                 let line = '';
-                words.forEach(word => {
-                    const test = line ? line + ' ' + word : word;
-                    if (ctx.measureText(test).width > maxWidth && line) {
-                        result.push(line);
-                        line = word;
-                    } else {
-                        line = test;
-                    }
+                p.trim().split(/\s+/).forEach(w => {
+                    const test = line ? line + ' ' + w : w;
+                    if (ctx.measureText(test).width > maxWidth && line) { res.push(line); line = w; }
+                    else line = test;
                 });
-                if (line) result.push(line);
+                if (line) res.push(line);
             });
-            return result;
+            return res;
         }
 
         function roundRect(ctx, x, y, w, h, r) {
             ctx.beginPath();
-            ctx.moveTo(x + r, y);
-            ctx.arcTo(x + w, y, x + w, y + h, r);
-            ctx.arcTo(x + w, y + h, x, y + h, r);
-            ctx.arcTo(x, y + h, x, y, r);
-            ctx.arcTo(x, y, x + w, y, r);
-            ctx.closePath();
+            ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r);
+            ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r);
+            ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
         }
 
         function downloadCard() {
             const link = document.createElement('a');
-            link.download = `jeshingbapa_suvichar_${Date.now()}.png`;
+            link.download = `${document.getElementById('saintPreset').value}_poster_${Date.now()}.png`;
             link.href = canvas.toDataURL('image/png', 1.0);
             link.click();
-            document.getElementById('statusMsg').textContent = '✅ HD ફોટો ડાઉનલોડ થઈ ગયો છે!';
+            document.getElementById('statusMsg').textContent = '✅ HD પોસ્ટર ડાઉનલોડ થઈ ગયું છે!';
         }
 
         async function shareCard() {
             try {
                 const blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
-                const file = new File([blob], 'jeshingbapa_suvichar.png', { type: 'image/png' });
+                const file = new File([blob], 'suvichar_poster.png', { type: 'image/png' });
                 if (navigator.canShare && navigator.canShare({ files: [file] })) {
-                    await navigator.share({
-                        files: [file],
-                        title: 'શ્રીમદ્ જેશીંગબાપા સુવિચાર',
-                        text: document.getElementById('quoteInput').value
-                    });
+                    await navigator.share({ files: [file], title: document.getElementById('authorInput').value, text: document.getElementById('quoteInput').value });
                 } else {
                     downloadCard();
-                    alert('આ ડિવાઇસમાં ડાયરેક્ટ શેર સપોર્ટ નથી — ફોટો ડાઉનલોડ થઈ ગયો છે, હવે Facebook કે WhatsApp પર શેર કરો.');
+                    alert('આ ડિવાઇસમાં ડાયરેક્ટ શેર સપોર્ટ નથી — ફોટો ડાઉનલોડ થઈ ગયો છે, હવે WhatsApp કે Facebook પર શેર કરો.');
                 }
-            } catch (err) {
-                console.log(err);
-            }
+            } catch (e) { console.log(e); }
         }
 
         const SAVED_KEY = 'jb_saved_quotes';
@@ -536,20 +621,18 @@
             const list = JSON.parse(localStorage.getItem(SAVED_KEY) || '[]');
             list.unshift({ id: Date.now(), img: dataUrl, text: document.getElementById('quoteInput').value });
             localStorage.setItem(SAVED_KEY, JSON.stringify(list.slice(0, 12)));
-            document.getElementById('statusMsg').textContent = '✅ સુવિચાર કાર્ડ નીચે લાઈવ થઈ ગયું છે!';
+            document.getElementById('statusMsg').textContent = '✅ પોસ્ટર સેવ થઈ ગયું છે! હોમ પેજ પર પણ દેખાશે.';
             renderSaved();
         }
 
         function renderSaved() {
             const list = JSON.parse(localStorage.getItem(SAVED_KEY) || '[]');
             document.getElementById('savedQuotesGrid').innerHTML = list.map(item => `
-                <div class="gallery-card">
-                    <img src="${item.img}" alt="Suvichar Card">
-                </div>
+                <div class="gallery-card"><img src="${item.img}" alt="Suvichar Poster"></div>
             `).join('');
         }
 
-        document.fonts.ready.then(() => { drawCard(); renderSaved(); });
+        document.fonts.ready.then(() => { switchSaint(); renderSaved(); });
     </script>
 </body>
 </html>
