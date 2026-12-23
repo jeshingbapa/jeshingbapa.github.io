@@ -2,7 +2,15 @@
 const totalGalleryPhotos = 41; // નવા ફોટા ઉમેરો તેમ આ આંકડો વધારતા રહેવું
 const isSubPage = window.location.pathname.includes('/pages/');
 const galleryPath = isSubPage ? '../assets/images/gallery/' : 'assets/images/gallery/';
-
+const savedPosters = JSON.parse(localStorage.getItem('jb_saved_quotes') || '[]');
+const pSec = document.getElementById('dailyPostersSection');
+const pGrid = document.getElementById('homePostersGrid');
+if (savedPosters.length > 0 && pSec && pGrid) {
+    pSec.style.display = 'block';
+    pGrid.innerHTML = savedPosters.slice(0, 8).map(item =>
+        `<div class="gallery-card" onclick="openLightbox('${item.img}', 'આજનો સુવિચાર')"><img src="${item.img}" alt="Suvichar"></div>`
+    ).join('');
+}
 function renderGallery(containerId, limit) {
     const container = document.getElementById(containerId);
     if (!container) return;
