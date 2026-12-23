@@ -624,7 +624,32 @@
             document.getElementById('statusMsg').textContent = '✅ પોસ્ટર સેવ થઈ ગયું છે! હોમ પેજ પર પણ દેખાશે.';
             renderSaved();
         }
+function deleteSaved(id) {
+    const list = JSON.parse(localStorage.getItem(SAVED_KEY) || '[]').filter(item => item.id !== id);
+    localStorage.setItem(SAVED_KEY, JSON.stringify(list));
+    renderSaved();
+}
 
+function clearAllSaved() {
+    if (confirm('બધા જ સેવ થયેલા પોસ્ટર ડિલીટ કરવા છે?')) {
+        localStorage.removeItem(SAVED_KEY);
+        renderSaved();
+    }
+}
+
+function renderSaved() {
+    const list = JSON.parse(localStorage.getItem(SAVED_KEY) || '[]');
+    document.getElementById('savedQuotesGrid').innerHTML = list.length === 0
+        ? '<p style="text-align:center; color:#64748b;">હાલ કોઈ પોસ્ટર સેવ નથી.</p>'
+        : list.map(item => `
+            <div class="gallery-card" style="position:relative;">
+                <img src="${item.img}" alt="Suvichar Poster">
+                <button onclick="deleteSaved(${item.id})" 
+                        style="position:absolute; top:8px; right:8px; background:#dc2626; color:#fff; border:none; border-radius:50%; width:32px; height:32px; cursor:pointer; font-weight:bold;" 
+                        title="ડિલીટ કરો">✕</button>
+            </div>
+        `).join('');
+}
         function renderSaved() {
             const list = JSON.parse(localStorage.getItem(SAVED_KEY) || '[]');
             document.getElementById('savedQuotesGrid').innerHTML = list.map(item => `
