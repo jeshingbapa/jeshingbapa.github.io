@@ -276,33 +276,28 @@
     </header>
 
     <!-- ૩. LIVE શ્રીમદ્ ભાગવત કથા સેક્શન (YouTube Live Embed) -->
+   <!-- ૩. LIVE શ્રીમદ્ ભાગવત કથા સેક્શન (પબ્લિક માટે ફક્ત વ્યૂ - કોઈ એડિટ બોક્સ નહીં) -->
     <section id="liveKatha" class="live-katha-section">
         <div class="container">
             <div class="section-header" style="margin-bottom: 1.5rem;">
-                <span class="live-badge"><span class="live-dot"></span> LIVE કથા ચાલુ છે</span>
-                <h2 style="color:#fde68a;">શ્રીમદ્ ભાગવત કથા • દશાબ્દી મહોત્સવ, ગાંઠીયોલ</h2>
-                <p style="color:#e2e8f0; margin-top:6px;">વક્તા: સંત શ્રી સોહમપુરી મહારાજ • શ્રીમદ્ જેશીંગબાપા મંદિર, ગાંઠીયોલ</p>
+                <span class="live-badge" id="liveKathaBadge"><span class="live-dot"></span> LIVE કથા ચાલુ છે</span>
+                <h2 id="liveKathaTitle" style="color:#fde68a;">શ્રીમદ્ ભાગવત કથા • દશાબ્દી મહોત્સવ, ગાંઠીયોલ</h2>
+                <p id="liveKathaSubtitle" style="color:#e2e8f0; margin-top:6px;">વક્તા: સંત શ્રી સોહમપુરી મહારાજ • શ્રીમદ્ જેશીંગબાપા મંદિર, ગાંઠીયોલ</p>
             </div>
 
-            <!-- 16:9 Full Responsive YouTube Live Player -->
             <div class="live-player-wrap">
                 <iframe
                     id="liveKathaIframe"
                     src="https://www.youtube.com/embed/zj-b2himYmw?autoplay=0&rel=0"
-                    title="LIVE શ્રીમદ્ ભાગવત કથા - શ્રી જેશીંગબાપા મંદિર દશાબ્દી મહોત્સવ"
+                    title="LIVE શ્રીમદ્ ભાગવત કથા"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                     allowfullscreen>
                 </iframe>
             </div>
 
-            <!-- Dynamic Live URL Changer -->
-            <div class="live-url-bar">
-                <input type="text" id="customLiveUrl" placeholder="નવી YouTube LIVE લિંક અહીં પેસ્ટ કરો (દા.ત. youtube.com/live/...)">
-                <button class="btn btn-primary" style="padding:9px 18px; font-size:0.88rem;" onclick="updateLiveStream()">
-                    <i class="fas fa-broadcast-tower"></i> લાઈવ બદલો
-                </button>
+            <div style="text-align:center; margin-top:1.2rem;">
                 <a href="https://www.youtube.com/live/zj-b2himYmw" id="openYoutubeBtn" target="_blank" class="yt-btn" style="margin-top:0;">
-                    <i class="fab fa-youtube"></i> YouTube પર ખોલો
+                    <i class="fab fa-youtube"></i> YouTube પર ખોલો &amp; Subscribe કરો
                 </a>
             </div>
         </div>
