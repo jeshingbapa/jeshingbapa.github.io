@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
-    <title>શ્રીમદ્ જેશીંગબાપા | સેવાનો માર્ગ - ગાંઠીયોલ (ઈડર)</title>
-    <meta name="description" content="શ્રીમદ્ જેશીંગબાપા (ગાંઠીયોલ, ઈડર, સાબરકાંઠા) - જીવનદર્શન, મેળાવડો, પોસ્ટર મેકર, યુવા સંકલ્પ, સંતવાણી, ભજનો, અમૃત વચનો, હવાડા સેવા, હોસ્પિટલ અને HD ફોટો ગેલેરી.">
-    <meta name="keywords" content="Shrimad Jeshingbapa, શ્રીમદ્ જેશીંગબાપા, Ganthiyol, Idar, Sabarkantha, Santvani, Bhajan, Jeshingbapa Hospital, Hawada Parivar, Jivsevak, Melavado">
+    <title>શ્રીમદ્ જેશીંગબાપા | LIVE કથા અને સેવાનો માર્ગ - ગાંઠીયોલ (ઈડર)</title>
+    <meta name="description" content="શ્રીમદ્ જેશીંગબાપા મંદિર દશાબ્દી મહોત્સવ ગાંઠીયોલ - LIVE શ્રીમદ્ ભાગવત કથા, જીવનદર્શન, મેળાવડો, પોસ્ટર મેકર, સંતવાણી, ભજનો, સેવાકાર્યો અને HD ફોટો ગેલેરી.">
+    <meta name="keywords" content="Shrimad Jeshingbapa, શ્રીમદ્ જેશીંગબાપા, Live Katha, Ganthiyol, Idar, Sabarkantha, Santvani, Bhajan, Jeshingbapa Hospital, Hawada Parivar, Jivsevak">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,7 +19,6 @@
     <!-- External CSS -->
     <link rel="stylesheet" href="assets/css/style.css">
 
-    <!-- આ પેજનું લેઆઉટ ક્યારેય ન બગડે તે માટે પ્રોટેક્શન CSS -->
     <style>
         .section-label {
             display: inline-block;
@@ -32,6 +31,77 @@
             margin-bottom: 0.5rem;
             border: 1px solid #fde68a;
         }
+        /* LIVE Katha Section Styles */
+        .live-katha-section {
+            background: linear-gradient(135deg, #1a0505 0%, #450a0a 50%, #0f2942 100%);
+            color: #fff;
+            padding: 3.5rem 1.25rem;
+            border-bottom: 4px solid #d97706;
+        }
+        .live-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #dc2626;
+            color: #fff;
+            padding: 5px 16px;
+            border-radius: 30px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.7rem;
+            animation: livePulse 1.6s infinite;
+        }
+        .live-dot {
+            width: 10px;
+            height: 10px;
+            background: #fff;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        @keyframes livePulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7); }
+            50% { box-shadow: 0 0 0 10px rgba(220, 38, 38, 0); }
+        }
+        .live-player-wrap {
+            max-width: 960px;
+            margin: 0 auto;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 3px solid #d97706;
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.5);
+            background: #000;
+            position: relative;
+            aspect-ratio: 16 / 9;
+        }
+        .live-player-wrap iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+        }
+        .live-url-bar {
+            max-width: 960px;
+            margin: 1.2rem auto 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            align-items: center;
+            background: rgba(255,255,255,0.08);
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 1px solid rgba(253,230,138,0.3);
+        }
+        .live-url-bar input {
+            flex: 1;
+            min-width: 220px;
+            padding: 10px 14px;
+            border-radius: 25px;
+            border: 1px solid #cbd5e1;
+            font-size: 0.92rem;
+            font-family: inherit;
+        }
         .slogan-strip {
             background: linear-gradient(90deg, #0f2942, #1e4268, #d97706, #1e4268, #0f2942);
             color: #fff;
@@ -39,7 +109,6 @@
             padding: 1rem 1.25rem;
             font-weight: 700;
             font-size: 1rem;
-            letter-spacing: 0.3px;
         }
         .maker-banner-card {
             background: linear-gradient(135deg, #0f2942 0%, #1e4268 100%);
@@ -55,12 +124,7 @@
         }
         .maker-banner-card h2 { color: #fde68a; font-size: 1.85rem; margin-bottom: 0.6rem; }
         .maker-banner-card p { color: #e2e8f0; margin-bottom: 1.2rem; }
-        .maker-features {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 1.3rem;
-        }
+        .maker-features { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1.3rem; }
         .maker-features span {
             background: rgba(255,255,255,0.12);
             border: 1px solid rgba(253,230,138,0.4);
@@ -174,10 +238,10 @@
 </head>
 <body>
 
-    <!-- ૧. ટોપ મેળાવડો એલર્ટ -->
-    <div class="top-alert">
-        🎉 આગામી પાવન મેળાવડો! આમંત્રણ પત્રિકાઓ અને ભક્તો માટે ફોટો અપલોડ
-        <a href="pages/events.html">અહીં ક્લિક કરો →</a>
+    <!-- ૧. ટોપ LIVE કથા એલર્ટ -->
+    <div class="top-alert" style="background: linear-gradient(90deg, #991b1b, #dc2626, #d97706, #dc2626, #991b1b);">
+        🔴 LIVE | શ્રીમદ્ ભાગવત કથા — શ્રી જેશીંગબાપા મંદિર દશાબ્દી મહોત્સવ, ગાંઠીયોલ!
+        <a href="#liveKatha">હમણાં લાઈવ જુઓ →</a>
     </div>
 
     <!-- ૨. હેડર અને રિસ્પોન્સિવ મેનુ -->
@@ -197,6 +261,7 @@
 
             <ul class="nav-links" id="navLinks">
                 <li><a href="index.html" class="active" data-gu="હોમ" data-en="Home">હોમ</a></li>
+                <li><a href="#liveKatha" data-gu="🔴 LIVE કથા" data-en="🔴 LIVE Katha">🔴 LIVE કથા</a></li>
                 <li><a href="pages/biography.html" data-gu="જીવનચરિત્ર" data-en="Biography">જીવનચરિત્ર</a></li>
                 <li><a href="pages/events.html" data-gu="મેળાવડો" data-en="Events">મેળાવડો</a></li>
                 <li><a href="pages/quote-maker.html" data-gu="પોસ્ટર મેકર" data-en="Poster Maker">પોસ્ટર મેકર</a></li>
@@ -210,7 +275,40 @@
         </div>
     </header>
 
-    <!-- ૩. મુખ્ય બેનર (Hero Section) -->
+    <!-- ૩. LIVE શ્રીમદ્ ભાગવત કથા સેક્શન (YouTube Live Embed) -->
+    <section id="liveKatha" class="live-katha-section">
+        <div class="container">
+            <div class="section-header" style="margin-bottom: 1.5rem;">
+                <span class="live-badge"><span class="live-dot"></span> LIVE કથા ચાલુ છે</span>
+                <h2 style="color:#fde68a;">શ્રીમદ્ ભાગવત કથા • દશાબ્દી મહોત્સવ, ગાંઠીયોલ</h2>
+                <p style="color:#e2e8f0; margin-top:6px;">વક્તા: સંત શ્રી સોહમપુરી મહારાજ • શ્રીમદ્ જેશીંગબાપા મંદિર, ગાંઠીયોલ</p>
+            </div>
+
+            <!-- 16:9 Full Responsive YouTube Live Player -->
+            <div class="live-player-wrap">
+                <iframe
+                    id="liveKathaIframe"
+                    src="https://www.youtube.com/embed/zj-b2himYmw?autoplay=0&rel=0"
+                    title="LIVE શ્રીમદ્ ભાગવત કથા - શ્રી જેશીંગબાપા મંદિર દશાબ્દી મહોત્સવ"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <!-- Dynamic Live URL Changer -->
+            <div class="live-url-bar">
+                <input type="text" id="customLiveUrl" placeholder="નવી YouTube LIVE લિંક અહીં પેસ્ટ કરો (દા.ત. youtube.com/live/...)">
+                <button class="btn btn-primary" style="padding:9px 18px; font-size:0.88rem;" onclick="updateLiveStream()">
+                    <i class="fas fa-broadcast-tower"></i> લાઈવ બદલો
+                </button>
+                <a href="https://www.youtube.com/live/zj-b2himYmw" id="openYoutubeBtn" target="_blank" class="yt-btn" style="margin-top:0;">
+                    <i class="fab fa-youtube"></i> YouTube પર ખોલો
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ૪. મુખ્ય બેનર (Hero Section) -->
     <section class="hero">
         <div class="hero-container">
             <div class="hero-content">
@@ -243,7 +341,7 @@
         </div>
     </section>
 
-    <!-- ૪. આગામી પાવન મેળાવડો (બધી પત્રિકાઓ આખી દેખાશે) -->
+    <!-- ૫. આગામી પાવન મેળાવડો (બધી પત્રિકાઓ આખી દેખાશે) -->
     <section class="melavada-section" id="melavado">
         <div class="container">
             <div class="section-header">
@@ -276,14 +374,14 @@
         </div>
     </section>
 
-    <!-- ૫. નવું ફીચર: ડાયનેમિક HD પોસ્ટર & સુવિચાર મેકર (મેળાવડાની બરાબર નીચે) -->
+    <!-- ૬. નવું ફીચર: ડાયનેમિક HD પોસ્ટર & સુવિચાર મેકર -->
     <section id="posterMakerSection" style="background:#fff;">
         <div class="container">
             <div class="maker-banner-card">
                 <div>
                     <span class="section-label" style="background:rgba(217,119,6,0.25); color:#fde68a; border-color:#d97706;">નવું ડિજિટલ ફીચર</span>
                     <h2>✨ HD સુવિચાર & પોસ્ટર મેકર</h2>
-                    <p>હવે ફક્ત લખાણ લખો અને એક ક્લિકમાં <strong>શ્રીમદ્ જેશીંગબાપા (ગાંઠીયોલ)</strong> અને <strong>શ્રીમદ્ રામજીબાપા (ઢોલવાણી)</strong> ના સુંદર 1080×1350 HD પોસ્ટર બનાવો.</p>
+                    <p>હવે ફક્ત લખાણ લખો અને એક ક્લિકમાં <strong>શ્રીમદ્ જેશીંગબાપા (ગાંઠીયોલ)</strong> અને <strong>રામજીબાપા (ઢોલવાણી)</strong> ના સુંદર 1080×1350 HD પોસ્ટર બનાવો.</p>
                     <div class="maker-features">
                         <span><i class="fas fa-shapes"></i> ૭ ફોટો આકારો</span>
                         <span><i class="fas fa-palette"></i> કલર & બેકગ્રાઉન્ડ ફોટો</span>
@@ -300,7 +398,7 @@
         </div>
     </section>
 
-    <!-- ૬. બનાવેલા આજના HD પોસ્ટર (localStorage માંથી ઓટોમેટિક) -->
+    <!-- ૭. બનાવેલા આજના HD પોસ્ટર -->
     <section id="dailyPostersSection" style="display:none; background:#f8fafc;">
         <div class="container">
             <div class="section-header">
@@ -312,12 +410,12 @@
         </div>
     </section>
 
-    <!-- ૭. બાપાના સ્લોગન પટ્ટી -->
+    <!-- ૮. બાપાના સ્લોગન પટ્ટી -->
     <div class="slogan-strip">
         “સેવાનો માર્ગ એ જ સાચો ધર્મ” &nbsp;•&nbsp; “વર્તમાન સુધારો, આચરણ એ જ ભક્તિ” &nbsp;•&nbsp; “આત્મા એ જ પરમાત્મા”
     </div>
 
-    <!-- ૮. યુવા જાગૃતિ (Youth Zone) -->
+    <!-- ૯. યુવા જાગૃતિ (Youth Zone) -->
     <section id="youth" style="background:#f1f5f9;">
         <div class="container">
             <div class="section-header">
@@ -345,7 +443,7 @@
         </div>
     </section>
 
-    <!-- ૯. શ્રીમદ્ જેશીંગબાપા પરિવારના સંકલ્પ -->
+    <!-- ૧૦. આપણા જીવન સંકલ્પ -->
     <section id="sankalp" style="background:#fffbeb;">
         <div class="container">
             <div class="section-header">
@@ -370,7 +468,7 @@
         </div>
     </section>
 
-    <!-- ૧૦. અમૃત વચનો -->
+    <!-- ૧૧. અમૃત વચનો -->
     <section id="quotes" style="background:#fff;">
         <div class="container">
             <div class="section-header">
@@ -413,7 +511,7 @@
         </div>
     </section>
 
-    <!-- ૧૧. જીવનદર્શન -->
+    <!-- ૧૨. જીવનદર્શન -->
     <section id="biography" style="background:#f8fafc;">
         <div class="container">
             <div class="section-header">
@@ -444,7 +542,7 @@
         </div>
     </section>
 
-    <!-- ૧૨. ભજન અને સંતવાણી -->
+    <!-- ૧૩. ભજન અને સંતવાણી -->
     <section id="bhajans" style="background:#fff;">
         <div class="container">
             <div class="section-header">
@@ -481,7 +579,7 @@
         </div>
     </section>
 
-    <!-- ૧૩. સેવાકીય પ્રવૃત્તિઓ -->
+    <!-- ૧૪. સેવાકીય પ્રવૃત્તિઓ -->
     <section id="seva" style="background:#f1f5f9;">
         <div class="container">
             <div class="section-header">
@@ -514,7 +612,7 @@
         </div>
     </section>
 
-    <!-- ૧૪. HD ફોટો ગેલેરી -->
+    <!-- ૧૫. HD ફોટો ગેલેરી -->
     <section id="gallery" style="background:#fff;">
         <div class="container">
             <div class="section-header">
@@ -530,7 +628,7 @@
         </div>
     </section>
 
-    <!-- ૧૫. ચાલતી ફોટો ગેલેરી (Marquee) -->
+    <!-- ૧૬. ચાલતી ફોટો ગેલેરી (Marquee) -->
     <section class="marquee-section">
         <div class="marquee-title">🙏 શ્રીમદ્ જેશીંગબાપા દિવ્ય સ્મૃતિઓ</div>
         <div class="marquee-wrapper">
@@ -538,7 +636,7 @@
         </div>
     </section>
 
-    <!-- ૧૬. સ્મૃતિ મંદિર અને લોકેશન -->
+    <!-- ૧૭. સ્મૃતિ મંદિર અને લોકેશન -->
     <section id="temple" class="temple-section">
         <div class="container">
             <div class="section-header">
@@ -560,7 +658,7 @@
         </div>
     </section>
 
-    <!-- ૧૭. ફૂટર -->
+    <!-- ૧૮. ફૂટર -->
     <footer>
         <div class="footer-grid">
             <div>
@@ -609,5 +707,24 @@
     <!-- External JS -->
     <script src="assets/js/main.js"></script>
     <script src="assets/js/gallery.js"></script>
+
+    <!-- Dynamic YouTube Live URL Extractor -->
+    <script>
+        function extractYouTubeId(url) {
+            const match = url.match(/(?:youtube\.com\/(?:live\/|watch\?v=|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+            return match ? match[1] : null;
+        }
+        function updateLiveStream() {
+            const rawUrl = document.getElementById('customLiveUrl').value.trim();
+            const videoId = extractYouTubeId(rawUrl);
+            if (!videoId) {
+                alert('કૃપા કરીને સાચી YouTube લિંક પેસ્ટ કરો (દા.ત. https://www.youtube.com/live/zj-b2himYmw)');
+                return;
+            }
+            document.getElementById('liveKathaIframe').src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
+            document.getElementById('openYoutubeBtn').href = rawUrl;
+            document.getElementById('customLiveUrl').value = '';
+        }
+    </script>
 </body>
 </html>
